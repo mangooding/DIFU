@@ -1,0 +1,15 @@
+# Local packages and reproducible outputs
+/.lib/
+/work/
+/.venv/
+/.env*
+*.zip
+*.mp4
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+/UHD/*
+!/UHD/README.md
+/output/*
+!/output/README.md

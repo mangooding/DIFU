@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>地府·十八层　DIFU / THE EIGHTEEN DEPTHS</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#0c0d0d;--paper:#ede5d4;--gold:#d1b382;--ash:#a6a298;--line:#ffffff20;--seal:#c0543a;--serif:STZhongsong,"Songti SC","Noto Serif CJK SC",SimSun,serif;--latin:"Times New Roman",Times,serif;font:14px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;background:radial-gradient(ellipse 85% 66% at 50% 12%,#1c1915 0,transparent 80%),var(--ink);color:var(--paper)}
+button,a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{border:0;background:transparent;padding:0;margin:0;font:inherit;cursor:pointer}
+a{text-decoration:none}
+button:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.frame{width:min(94%,1660px);margin:auto}
+.rail{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:78px}
+.brand,.controls,.switch,.info,.link,.group{display:flex;align-items:center}
+.brand{gap:16px}
+.seal{width:40px;color:var(--gold)}
+h1,h2,p,figure{margin:0}
+h1{font:normal 24px/1.35 var(--serif);letter-spacing:.19em}
+.latin{font:12px/1.5 var(--latin);letter-spacing:.18em;color:var(--gold)}
+.brand .latin{margin-left:4px;letter-spacing:.21em;font-size:11px}
+.controls{gap:24px}
+.switch{gap:15px;font:13px/30px Arial,sans-serif;font-variant-numeric:tabular-nums}
+.switch button{color:var(--ash);border-bottom:1px solid transparent}
+.switch button[aria-pressed="true"],.switch button:hover{color:var(--gold);border-color:var(--gold)}
+.link{gap:8px;letter-spacing:.08em;justify-content:center}
+.link svg{width:18px;height:18px}
+.controls .link{border-left:1px solid var(--line);padding-left:24px}
+.cinema{position:relative;isolation:isolate;background:#000;width:100%;box-shadow:0 20px 60px #0007}
+video{display:block;object-fit:contain;aspect-ratio:16/9;width:100%;max-height:max(340px,calc(100vh - 218px));max-height:max(340px,calc(100svh - 218px));background:black}
+video:fullscreen{max-height:none;height:100%;width:100%;object-fit:contain}
+#start{display:grid;place-items:center;position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(56px,6vw,86px);aspect-ratio:1;border-radius:50%;border:1px solid #fff8db99;background:#0e0b085c;color:#fcf1d6;backdrop-filter:blur(4px);transition:background .3s,scale .3s}
+#start:hover{background:#0e0b08a6;scale:1.07}
+#start svg{width:31%;fill:currentColor;stroke:none;margin-left:5%}
+[hidden]{display:none!important}
+#notice{padding:10px;color:#ffbe96}
+.bar{height:53px;color:var(--ash);font-size:13px}
+.info,.group{gap:18px}
+.info button{gap:12px;color:var(--paper);letter-spacing:.1em;font:16px var(--serif)}
+.info button:hover{color:var(--gold)}
+.tick{width:6px;height:6px;border-radius:50%;background:var(--seal);box-shadow:0 0 10px #db7a4055}
+time,.index{font:12px/1.5 Arial,sans-serif;letter-spacing:.075em;font-variant-numeric:tabular-nums}
+.small{font-size:12px}
+#chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#chapters button{display:flex;align-items:center;gap:14px;border-top:1px solid #ffffff2b;padding:16px 6px 16px 0;color:var(--ash);position:relative;text-align:left}
+#chapters button:is(:hover,[aria-current]){color:var(--gold);border-color:var(--gold)}
+#chapters b{font:18px/1.3 var(--serif);letter-spacing:.18em}
+#chapters time{opacity:.8}
+article{margin:56px auto 0;max-width:1180px;padding:28px 0 44px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.65fr;gap:44px}
+h2{font:normal 24px/1.7 var(--serif);letter-spacing:.1em}
+article .latin{display:block;margin-top:9px}
+.note{line-height:2.14;letter-spacing:.05em;color:#c0bdb5}
+.note p+p{margin-top:14px}
+footer{padding:24px 0 40px;border-top:1px solid var(--line);color:var(--ash);font-size:13px}
+footer .group{flex-wrap:wrap;gap:9px 24px}
+footer a:after{content:" ↗";font-size:10px;color:var(--gold)}
+dialog{padding:0;color:inherit;width:min(1460px,96vw);max-width:none;max-height:95vh;max-height:95svh;background:#111211;border:1px solid var(--line);overscroll-behavior:contain}
+dialog::backdrop{background:#050606ed}
+body:has(dialog[open]){overflow:hidden}
+.head{padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111211;z-index:3}
+.head h2{font-size:20px}
+.head button,.icon{display:grid;place-items:center;width:36px;height:36px}
+.head svg,.icon svg{width:23px;height:23px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 285px}
+figure{padding:20px 24px;min-width:0}
+.image{display:grid;place-items:center;background:#070807;aspect-ratio:16/9;max-height:calc(95vh - 298px);max-height:max(210px,calc(95svh - 298px));width:100%;overflow:hidden}
+#plate{width:100%;height:100%;object-fit:contain;min-height:0}
+figcaption{padding:16px 0 0}
+.caption{font:21px var(--serif);letter-spacing:.12em}
+#desc{margin:10px 0 20px;min-height:1.8em;line-height:1.8;color:#c3bbaa}
+.jump{border:1px solid #d1b38280;padding:8px 15px;color:var(--gold)}
+.jump:hover{background:var(--gold);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;overflow:auto;max-height:calc(95vh - 70px);max-height:calc(95svh - 70px);align-content:start;border-left:1px solid var(--line);padding:15px 14px;scrollbar-color:#6d6250 transparent;scrollbar-width:thin}
+.grid button{padding:8px 4px;font:16px var(--serif);text-align:left;color:#c8c3b9;white-space:nowrap}
+.index{display:inline-block;color:#93856e;margin-right:12px;font-size:11px}
+.grid button:is([aria-current],:hover){color:var(--gold);background:#d1b38212}
+.grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
+.grid h3:first-child{border:0;margin:0;padding-top:2px}
+@media(max-width:1100px){.brand .latin{display:none}#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
+@media(max-width:830px){
+ header{min-height:66px}.brand{gap:9px}.seal{width:30px}h1{font-size:20px}
+ .controls{gap:15px}.controls .link{padding-left:14px}.keys{display:none}
+ #chapters button{flex-direction:column;align-items:flex-start;padding:12px 0}#chapters time{font-size:10px}
+ article{grid-template-columns:1fr;gap:16px;margin-top:30px;padding-bottom:28px}footer.rail{flex-direction:column;align-items:flex-start}
+ .book{display:block}.grid{border-top:1px solid var(--line);border-left:0;grid-template-columns:repeat(4,1fr);max-height:none;padding:16px}.image{max-height:none}figure{padding:16px}.head{padding:8px 16px}
+}
+@media(max-width:580px){
+ .frame{width:93%}.rail,.group,.info{gap:10px}.brand{gap:7px}.seal{width:26px}h1{font-size:18px;letter-spacing:.09em}.switch{gap:10px;font-size:12px}.controls{gap:10px}.controls .link{font-size:12px;padding-left:10px}.controls svg{display:none}
+ .cinema{margin:0 -3.76%;width:107.52%}.bar{font-size:12px}.bar .latin{font-size:11px}.info button{font-size:14px;gap:7px}#chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 7px}#chapters button{flex-direction:row;align-items:center;gap:7px}#chapters b{font-size:15px;letter-spacing:.07em}
+ h2{font-size:21px}.grid{grid-template-columns:repeat(3,1fr);padding:12px}.grid button{font-size:15px}.index{margin-right:7px}.caption{font-size:17px}.caption .index{display:none}#desc{font-size:13px}.jump{padding:7px 9px}figcaption .link{font-size:13px}figcaption .rail{gap:5px}.small{font-size:11px}
+}
+@media(max-width:400px){.seal,.tick,.bar .index{display:none}#chapters time{letter-spacing:0}.grid{grid-template-columns:repeat(2,1fr)}.caption{font-size:16px}.icon{width:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="rail">
+    <div class="brand">
+      <svg class="seal" viewBox="0 0 44 44" aria-hidden="true" stroke-width=".85"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="15.7" stroke-dasharray="15 1.44"/><circle cx="22" cy="22" r="10"/><path d="M22 2v10m0 20v10M4.68 12l8.66 5m17.32 10 8.66 5M4.68 32l8.66-5m17.32-10 8.66-5"/><circle cx="22" cy="22" r="4" fill="#c0543a" stroke="none"/></svg>
+      <h1>地府·十八层</h1><span class="latin" lang="en">DIFU　/　THE EIGHTEEN DEPTHS</span>
+    </div>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="影片清晰度">
+        <button aria-pressed="true" data-mode="HD" title="高清 1920 × 1080">1080p</button>
+        <button aria-pressed="false" data-mode="4K" title="超高清 3840 × 2160">4K</button>
+      </div>
+      <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg>逐镜图录</button>
+    </div>
+  </header>
+  <div class="cinema">
+    <video id="film" playsinline controls preload="metadata" poster="art/04.png" src="output/DIFU_HD.mp4" aria-label="地府·十八层 正片"></video>
+    <button id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+  <div class="rail bar">
+    <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
+    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:24</time></div>
+  </div>
+  <nav aria-label="分章放映" id="chapters"></nav>
+  <article>
+    <div><h2>一滴雨落下，要多久？</h2><span class="latin">01′24″　/　24 FPS　/　STEREO</span></div>
+    <div class="note">
+      <p>人间的雨还悬在瓦当下。酆都已开了一次城门，一卷生死簿已落了朱。等那滴雨落进掌心，有人走完了十八层。</p>
+      <p>《真诰》写罗酆山上与洞中各有六宫，内外同名。片中把两座城悬在彼此的天空。《佛说十八泥犁经》以百年取走一粒芥子计时。镜头越往下走，时间越短，一瞬间便掠过一座人世。</p>
+      <p>十八层依民间流传的次序展开。十王的厅堂、地藏的愿与孟婆的一碗水，在这里共用一条河。</p>
+    </div>
+  </article>
+  <footer class="rail">
+    <div class="group"><a href="research/创作札记.md">创作札记</a><a href="research/十八层考据.md">十八层考据</a><a href="art/">原画</a><a href="UHD/">4K 静帧</a><a href="audio/score.wav">女声吟唱《渡声》</a><a href="audio/CREDITS.md">人声署名</a><a href="src/">渲染源码</a></div>
+    <div class="group"><a download href="output/DIFU_HD.mp4">下载高清</a><a download href="output/DIFU_4K.mp4">下载 4K</a></div>
+  </footer>
+</main>
+<dialog id="book" aria-labelledby="heading">
+  <div class="head rail"><div class="group"><h2 id="heading">逐镜图录</h2><span class="latin" id="folio"></span></div><button id="close" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div class="book">
+    <figure>
+      <a class="image" id="large" target="_blank" rel="noopener" title="在新窗口查看原画"><img id="plate" alt=""></a>
+      <figcaption>
+        <div class="rail">
+          <span class="caption" id="caption"></span>
+          <div class="group"><button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button><button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
+        </div>
+        <p id="desc"></p>
+        <div class="rail"><div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div><button class="jump" id="jump">从此镜播放</button></div>
+      </figcaption>
+    </figure>
+    <nav aria-label="镜头目录" class="grid" id="grid"></nav>
+  </div>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const film=$("film"),book=$("book"),pad=n=>String(n).padStart(2,"0");
+const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
+const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
+const names="檐雨 鬼门 忘川 酆都 生死簿 朱笔 十王 照见 镜心 深井 拔舌 剪刀 铁树 孽镜 蒸笼 铜柱 刀山 冰山 油锅 牛坑 石压 舂臼 血池 枉死 磔刑 火山 石磨 刀锯 地藏 望乡 孟婆 六道 掌雨 片名".split(" ");
+const starts=[0,4.5,9,12,16.5,21,24,27,30,33,...Array.from({length:6},(_,i)=>36+i*1.5),...Array.from({length:12},(_,i)=>45+i*.75),54,60,64.5,69,75,79.5];
+const numerals="一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八".split(" ");
+const legend=i=>i>=10&&i<28?"第"+numerals[i-10]+"层 · "+names[i]:names[i];
+const chapters=[[0,"入境"],[3,"记名"],[6,"照见"],[10,"十八层"],[28,"渡人"],[31,"归还"]];
+const notes=[
+ "屋檐下，一滴尚未落地的雨把整座城倒悬起来。",
+ "门缝漏出一线天光。最先看见光的，是已经走到队尾的人。",
+ "彼岸花开在两岸，渡船把水面分成两页。",
+ "《真诰》写山上与洞中的宫室彼此相似。城中人抬头，看见另一座酆都。",
+ "案卷绕井而藏。每个人占一行，许多行才够铺成一级台阶。",
+ "一滴朱砂洇开，纸上的纤维成了河道。",
+ "宋代十王图里，王与书记同堂。这里，满殿只等一人陈述。",
+ "面对镜子，她先闭上了眼睛。",
+ "镜内的水开始旋转。此后的路，通向记忆深处。",
+ "人间以年计时，井下以一粒芥子计时。",
+ "说出口的话垂成千缕红丝。每一句谎言都在钟腹里留下一道回声。",
+ "替别人作下的决定，在两线相交之处断开。",
+ "枝梢各向一方，树根仍缠在一起。",
+ "千面镜子，各自保存着旁人看见的那一刻。",
+ "一句传闻越过一层竹篾，便多了一层遮住真相的雾。",
+ "铜柱封存着余热。每根柱子记得一处烧失的家。",
+ "白云间，一步一峰。大地也记得疼痛。",
+ "失约那天的呼救声，至今封在冰里。",
+ "一座攫取而来的宫殿，倒映在一触即破的泡沫上。",
+ "站到牲畜的眼前，才知道它一直看得见你。",
+ "一座山的重量，悬在一架空摇篮上。",
+ "一粒米腾空，又落下。一季收成就这样过去了。",
+ "一座朱红盐湖，亲缘的纹路一直通到岸外。",
+ "这一城的灯整夜不熄，等那些没来得及告别的人。",
+ "玉璧散开。被打扰的长眠，从此失去了故乡的方位。",
+ "被侵吞的万家灯火，积在一座城下。",
+ "石磨每转一圈，就磨去许多人的一年。",
+ "山谷沿账册的中缝裂开。每一笔买卖，都显出代价由谁承担。",
+ "地藏以僧人之相俯看渡者。到了这里，时间终于肯等一等。",
+ "望乡台上，人间的窗灯仿佛触手可及。",
+ "孟婆递来的碗里，照得见最后一轮月亮。",
+ "敦煌绘画中有六道地藏。片中的六条归路共用一颗日心。",
+ "雨落进一只手掌。人间只过去一瞬。",
+ "漆黑的水面，收起最后一缕光。"
+];
+const chapterButtons=[],tiles=[];
+let at=0,active=-1,selected=0,resume=false,queued=null,mode="HD",generation=0;
+function locate(seconds){let i=0;while(i+1<starts.length&&starts[i+1]<=seconds+.0001)i++;return i}
+function display(t){
+ at=locate(t);
+ $("elapsed").textContent=clock(t)+" / 01:24";
+ if(at===active)return;
+ active=at;
+ $("current").textContent=pad(at+1)+" / 34";
+ $("name").textContent=legend(at);
+ chapterButtons.forEach((button,j)=>{
+  if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??names.length))button.setAttribute("aria-current","step");
+  else button.removeAttribute("aria-current");
+ });
+}
+function alertFilm(msg){$("notice").textContent=msg;$("notice").hidden=!msg}
+function play(){
+ const token=generation;
+ film.play().catch(e=>{
+  if(token!==generation||e.name==="AbortError")return;
+  if(e.name==="NotAllowedError")$("start").hidden=false;
+  else alertFilm("影片暂时无法播放。请确认成片与页面位于同一工程内，或在右上角切换清晰度。");
+ });
+}
+function jump(i,playNow=true){
+ const t=starts[Math.max(0,Math.min(i,starts.length-1))];
+ if(film.readyState>=1){queued=null;film.currentTime=t}
+ else queued=t;
+ display(t);if(playNow)play();
+}
+const quality=[...document.querySelectorAll("[data-mode]")];
+quality.forEach(b=>b.onclick=()=>{
+ const next=b.dataset.mode;
+ if(next===mode&&!film.error)return;
+ const running=!film.paused&&!film.ended;
+ queued=film.ended?0:queued??film.currentTime;
+ mode=next;generation++;alertFilm("");
+ quality.forEach(q=>q.setAttribute("aria-pressed",String(q.dataset.mode===mode)));
+ film.src="output/DIFU_"+mode+".mp4";
+ film.load();if(running)play();
+});
+film.onloadedmetadata=()=>{
+ if(queued!==null){
+  film.currentTime=Math.min(queued,film.duration);queued=null;
+ }
+ display(film.currentTime);
+};
+film.ontimeupdate=()=>display(queued??film.currentTime);
+film.onplay=()=>{$("start").hidden=true;alertFilm("")};
+film.onended=()=>{$("start").hidden=false};
+film.onerror=()=>alertFilm("未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。");
+$("start").onclick=play;
+chapters.forEach(([i,n])=>{
+ const b=document.createElement("button");
+ b.innerHTML="<time>"+clock(starts[i])+"</time><b>"+n+"</b>";
+ b.onclick=()=>jump(i);$("chapters").append(b);chapterButtons.push(b);
+});
+function choose(i,fromList=false){
+ selected=(i+names.length)%names.length;
+ const id=pad(selected+1),path="art/"+id+".png";
+ $("folio").textContent=id+" / "+names.length;
+ $("plate").alt=legend(selected)+" · 电影原画";
+ $("plate").src=path;
+ $("large").href=$("raw").href=path;
+ $("uhd").href="UHD/"+id+".png";
+ $("caption").textContent=legend(selected);
+ $("desc").textContent=notes[selected];
+ $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
+ tiles.forEach((b,j)=>{if(j===selected)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+ if(matchMedia("(max-width:830px)").matches){if(fromList||book.scrollTop)book.scrollTop=0}
+ else tiles[selected].scrollIntoView({block:"nearest"});
+}
+names.forEach((n,i)=>{
+ if([0,10,28].includes(i)){
+  const h=document.createElement("h3");
+  h.textContent=({0:"入境与照见",10:"十八层",28:"渡人归还"})[i];$("grid").append(h);
+ }
+ const b=document.createElement("button");
+ b.innerHTML='<span class="index">'+pad(i+1)+'</span>'+n;
+ b.onclick=()=>choose(i,true);tiles.push(b);$("grid").append(b);
+});
+$("catalog").onclick=$("now").onclick=()=>{
+ resume=!film.paused&&!film.ended;
+ film.pause();book.showModal();choose(at);
+};
+$("prev").onclick=()=>choose(selected-1);
+$("next").onclick=()=>choose(selected+1);
+$("close").onclick=()=>book.close();
+book.onclose=()=>{if(resume)play();resume=false};
+book.onclick=e=>{if(e.target===book&&e.clientX>=0){const r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}};
+$("jump").onclick=()=>{resume=false;book.close();jump(selected);film.scrollIntoView({block:"nearest"})};
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+ const direction=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+ if(book.open){if(direction){e.preventDefault();choose(selected+direction)}return}
+ if(e.target===film||document.fullscreenElement)return;
+ if(direction){e.preventDefault();jump(at+direction,!film.paused);return}
+ if(e.code==="Space"&&!e.target.closest("button,a")){e.preventDefault();film.paused?play():film.pause()}
+ if(e.key.toLowerCase()==="f"&&!e.repeat){
+  if(film.requestFullscreen)film.requestFullscreen().catch(()=>{});
+  else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
+ }
+});
+display(0);
+</script>
+</body>
+</html>
