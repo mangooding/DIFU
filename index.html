@@ -34,6 +34,9 @@ h1{font:normal 24px/1.35 var(--serif);letter-spacing:.19em}
 .link{gap:8px;letter-spacing:.08em;justify-content:center}
 .link svg{width:18px;height:18px}
 .controls .link{border-left:1px solid var(--line);padding-left:24px}
+.other-film{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:var(--gold);letter-spacing:.06em;padding:0 14px;min-height:36px;border:1px solid #d1b38280;border-radius:3px}
+.other-film svg{width:17px;height:17px}
+.other-film:is(:hover,:focus-visible){color:var(--ink);background:var(--gold)}
 .cinema{position:relative;isolation:isolate;background:#000;width:100%;box-shadow:0 20px 60px #0007}
 video{display:block;object-fit:contain;aspect-ratio:16/9;width:100%;max-height:max(340px,calc(100vh - 218px));max-height:max(340px,calc(100svh - 218px));background:black}
 video:fullscreen{max-height:none;height:100%;width:100%;object-fit:contain}
@@ -99,6 +102,15 @@ figcaption{padding:16px 0 0}
 }
 @media(max-width:400px){.seal,.tick,.bar .index{display:none}#chapters time{letter-spacing:0}.grid{grid-template-columns:repeat(2,1fr)}.caption{font-size:16px}.icon{width:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:830px){.other-film{padding:0 10px;gap:6px}}
+@media(max-width:580px){.other-film{padding:0 8px;font-size:12px;letter-spacing:.02em}}
+@media(max-width:430px){
+ header.rail,.controls,.switch{gap:7px}.controls .link{padding-left:7px}
+}
+@media(max-width:370px){
+ .brand h1{font-size:16px}.other-film{padding:0 6px}header.rail,.controls,.switch{gap:5px}
+}
+@media(max-width:350px){#catalog .detail{display:none}}
 </style>
 </head>
 <body>
@@ -113,7 +125,8 @@ figcaption{padding:16px 0 0}
         <button aria-pressed="true" data-mode="HD" title="高清 1920 × 1080">1080p</button>
         <button aria-pressed="false" data-mode="4K" title="超高清 3840 × 2160">4K</button>
       </div>
-      <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg>逐镜图录</button>
+      <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg><span><span class="detail">逐镜</span>图录</span></button>
+      <a class="other-film" href="https://mangooding.github.io/TIANGONG/" title="观看《天宫·三十三天》">去看天宫<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
     </div>
   </header>
   <div class="cinema">
