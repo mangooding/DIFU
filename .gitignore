@@ -1,5 +1,6 @@
 # Local packages and reproducible outputs
 /.lib/
+/_site/
 /work/
 /.venv/
 /.env*

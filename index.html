@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="地府·十八层，跟随一滴雨穿过鬼门、酆都和十八层。84 秒，34 镜，可逐镜观看。">
+<link rel="preload" as="image" href="art/04.png">
 <title>地府·十八层　DIFU / THE EIGHTEEN DEPTHS</title>
 <style>
 *{box-sizing:border-box}
@@ -217,12 +219,16 @@ function display(t){
  });
 }
 function alertFilm(msg){$("notice").textContent=msg;$("notice").hidden=!msg}
+function playbackError(){
+ alertFilm(location.protocol==="file:"?"未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。":"影片暂时无法加载。请检查网络，点击右上角的 1080p 重试。");
+ $("start").hidden=false;
+}
 function play(){
  const token=generation;
  film.play().catch(e=>{
   if(token!==generation||e.name==="AbortError")return;
   if(e.name==="NotAllowedError")$("start").hidden=false;
-  else alertFilm("影片暂时无法播放。请确认成片与页面位于同一工程内，或在右上角切换清晰度。");
+  else playbackError();
  });
 }
 function jump(i,playNow=true){
@@ -251,7 +257,7 @@ film.onloadedmetadata=()=>{
 film.ontimeupdate=()=>display(queued??film.currentTime);
 film.onplay=()=>{$("start").hidden=true;alertFilm("")};
 film.onended=()=>{$("start").hidden=false};
-film.onerror=()=>alertFilm("未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。");
+film.onerror=playbackError;
 $("start").onclick=play;
 chapters.forEach(([i,n])=>{
  const b=document.createElement("button");

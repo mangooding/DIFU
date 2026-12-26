@@ -1,12 +1,14 @@
 # 地府·十八层　DIFU / THE EIGHTEEN DEPTHS
 
+**[▶ 在线放映 · Watch now](https://mangooding.github.io/DIFU/)**　点击画面中央的播放键即可观看，支持 1080p、4K 和逐镜选播。
+
 **84 秒　·　24 帧/秒　·　2,016 帧　·　SDR BT.709　·　48 kHz 立体声**
 
 > 人间的一滴雨还悬在瓦当下，酆都已开了一次城门。
 
 [下载 1080p 成片](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_HD.mp4) · [下载 4K 成片](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_4K.mp4) · [配乐与人声署名](audio/CREDITS.md) · [十八层考据](research/十八层考据.md)
 
-![酆都，倒悬于同一片天空的两座城](art/04.png)
+[![酆都，倒悬于同一片天空的两座城](art/04.png)](https://mangooding.github.io/DIFU/)
 
 跟随一滴雨穿过鬼门、酆都和十八层，回到人间的掌心。影片取材于中国幽冥文化。34 张独立生成的静帧构成了这座地下城市，Python 与 GLSL 负责运镜、透视、光影、飞纸、粒子和转场。全片没有使用视频生成模型。《渡声》由三位女歌者的元音采样编成。
 
@@ -14,7 +16,9 @@
 
 ## 观看与图录
 
-从 [Releases](https://github.com/mangooding/DIFU/releases/latest) 下载影片，放入 `output/`，再用浏览器打开 [index.html](index.html)。默认播放 1080p。右上角可切换清晰度，点“逐镜图录”可以选中任意一层、查看原图或从该镜播放。按空格播放与暂停，左右键切镜，F 全屏。图录中的无字 4K 静帧可用 `python -B src/render.py stills` 在本地生成。
+[在线放映厅](https://mangooding.github.io/DIFU/)默认播放 1080p。右上角可切换清晰度，点“逐镜图录”可以选中任意一层、查看原图或从该镜播放。按空格播放与暂停，左右键切镜，F 全屏。网页版由 [GitHub Actions](.github/workflows/pages.yml) 在部署时生成适合在线播放的 MP4，下载按钮保留原版成片。
+
+离线观看时，从 [Releases](https://github.com/mangooding/DIFU/releases/latest) 下载影片，放入 `output/`，再用浏览器打开 [index.html](index.html)。如需在图录里查看无字 4K 静帧，可将[静帧包](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_UHD.zip)解压至工程根目录，或运行 `python -B src/render.py stills` 在本地生成。
 
 | 文件 | 用途 |
 | --- | --- |
