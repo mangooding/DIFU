@@ -1,22 +1,24 @@
 # 地府·十八层　DIFU / THE EIGHTEEN DEPTHS
 
-**[▶ 三维版 · 02:54](https://mangooding.github.io/DIFU/)**　·　[鬼神加长版 · 02:54](https://mangooding.github.io/DIFU/?edition=extended)　·　[鬼神入境版 · 01:48](https://mangooding.github.io/DIFU/?edition=incarnate)　·　[原版 · 01:24](https://mangooding.github.io/DIFU/?edition=original)　·　[鬼神驻籍录](https://mangooding.github.io/DIFU/registry/)
+**[▶ 全境版 · 02:54](https://mangooding.github.io/DIFU/)**　·　[三维版 · 02:54](https://mangooding.github.io/DIFU/?edition=bronze)　·　[鬼神加长版 · 02:54](https://mangooding.github.io/DIFU/?edition=extended)　·　[鬼神入境版 · 01:48](https://mangooding.github.io/DIFU/?edition=incarnate)　·　[原版 · 01:24](https://mangooding.github.io/DIFU/?edition=original)　·　[鬼神驻籍录](https://mangooding.github.io/DIFU/registry/)
 
 **1080p / 4K　·　24 帧/秒　·　SDR BT.709　·　48 kHz 立体声**
 
 > 人间的一滴雨还悬在瓦当下，酆都已开了一次城门。
 
-[三维版 4K](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_4K.mp4) · [三维版 1080p](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_HD.mp4) · [十八位角色 GLB](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_Characters.zip) · [加长版 4K](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_4K.mp4) · [加长版 1080p](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_HD.mp4) · [历次发行](https://github.com/mangooding/DIFU/releases) · [配乐与人声署名](audio/CREDITS.md) · [十八层考据](research/十八层考据.md)
+[全境版 4K](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_4K.mp4) · [全境版 1080p](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_HD.mp4) · [十八层动画场景 GLB](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_Scenes.zip) · [三维版 4K](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_4K.mp4) · [三维版 1080p](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_HD.mp4) · [十八位角色 GLB](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_Characters.zip) · [加长版 4K](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_4K.mp4) · [加长版 1080p](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_HD.mp4) · [历次发行](https://github.com/mangooding/DIFU/releases) · [配乐与人声署名](audio/CREDITS.md) · [十八层考据](research/十八层考据.md)
 
-[![三维版第十四层，钟馗提灯](art/bronze.jpg)](https://mangooding.github.io/DIFU/#depth-14)
+[![全境版第十四层，钟馗提灯](art/world.jpg)](https://mangooding.github.io/DIFU/#depth-14)
 
-跟随一滴雨穿过鬼门、酆都和十八层，回到人间的掌心。影片取材于中国幽冥文化。34 张独立生成的静帧构成了这座地下城市，Python 与 GLSL 负责运镜、透视、光影、飞纸、粒子和转场。全片没有使用视频生成模型。《渡声》由三位女歌者的元音采样编成。
+跟随一滴雨穿过鬼门、酆都和十八层，回到人间的掌心。影片取材于中国幽冥文化。原版以 34 张独立生成的静帧描绘这座地下城市，Python 与 GLSL 负责运镜、透视、光影、飞纸、粒子和转场。全片没有使用视频生成模型。《渡声》由三位女歌者的元音采样编成。
+
+全境版跟随一滴雨落进铜井。井口下方是冰壁，再下一重，沸油已照亮远处的山脊。第 11 至 28 镜的山体、城市、机关与人物全部由三维网格构成。每次下降，前一层的出口和后一层的入口共用同一段井壁。片头十镜、尾声六镜和女声吟唱《渡声》沿用上版。可查看[场景、表演和重建说明](cast/world.md)。
 
 三维版让镜头从神像背后绕到手中的信物。十八位鬼神的脸、身体、衣甲和器物都以三维网格构建。人物迈步、俯身与转腕时，眼睑、眉弓、下颌和须发也在动。场景中的巨镜、灯罩、铁链与石臼跟随表演。远景沿用原片绘景，声音沿用加长版的女声吟唱与拟音。参见[三维版机位、动画模型与渲染说明](cast/bronze.md)。
 
-加长版从第 36 秒到第 144 秒逐层下降。每位驻层者有六秒、两小节。山魈两次摇铃，铁树上的红绸应声起伏。黑无常收紧锁链，冰壁沿裂隙分开。钟馗提灯，街巷从雨里亮起来。可查看[十八场动作与重建说明](cast/extended.md)。四版都保留 34 个章节。
+加长版从第 36 秒到第 144 秒逐层下降。每位驻层者有六秒、两小节。山魈两次摇铃，铁树上的红绸应声起伏。黑无常收紧锁链，冰壁沿裂隙分开。钟馗提灯，街巷从雨里亮起来。可查看[十八场动作与重建说明](cast/extended.md)。五版都保留 34 个章节。
 
-**DIFU / The Eighteen Depths** opens with [Bronze (174 s)](https://mangooding.github.io/DIFU/), featuring eighteen animated 3D sculptures. The [extended cut (174 s)](https://mangooding.github.io/DIFU/?edition=extended) shares its timing and female vocal soundtrack. Each spirit has six seconds to change the world around them. Switch to [Incarnate (108 s)](https://mangooding.github.io/DIFU/?edition=incarnate) or the [original cut (84 s)](https://mangooding.github.io/DIFU/?edition=original) at the same point in the current shot. All four cuts support 1080p and 4K.
+**DIFU / The Eighteen Depths** opens with [World (174 s)](https://mangooding.github.io/DIFU/). A continuous descent through 18 courts of sculpted mountains, cities and animated figures replaces the painted horizons of [Bronze](https://mangooding.github.io/DIFU/?edition=bronze). The [extended cut (174 s)](https://mangooding.github.io/DIFU/?edition=extended) shares its timing and female vocal soundtrack. Each spirit has six seconds to change the world around them. Switch to [Incarnate (108 s)](https://mangooding.github.io/DIFU/?edition=incarnate) or the [original cut (84 s)](https://mangooding.github.io/DIFU/?edition=original) at the same point in the current shot. All five cuts support 1080p and 4K.
 
 ## 观看与图录
 
@@ -26,12 +28,14 @@
 
 角色取意于民间传说，驻层、职司、器物和故事均为本片虚构。前十八张卡对应第 11 至 28 镜的驻层者。人物册的回看链接会保留所选版本。
 
-[在线放映厅](https://mangooding.github.io/DIFU/)默认选择三维版 1080p。用顶部的“三维版 / 鬼神加长版 / 鬼神入境版 / 原版”切换，播放器会对齐同一镜头的相对进度。右上角可切换清晰度，点“逐镜图录”查看场景原画或选播。空格播放与暂停，左右键切镜，F 全屏。[GitHub Actions](.github/workflows/pages.yml) 生成网页视频和无字 4K WebP 预览，底部下载链接指向当前版本的发行文件。
+[在线放映厅](https://mangooding.github.io/DIFU/)默认选择全境版 1080p。用顶部的“全境版 / 三维版 / 鬼神加长版 / 鬼神入境版 / 原版”切换，播放器会对齐同一镜头的相对进度。右上角可切换清晰度，点“逐镜图录”查看场景原画或选播。空格播放与暂停，左右键切镜，F 全屏。[GitHub Actions](.github/workflows/pages.yml) 生成网页视频和无字 4K WebP 预览，底部下载链接指向当前版本的发行文件。
 
 离线观看时，从 [Releases](https://github.com/mangooding/DIFU/releases) 下载所需版本，放入 `output/`，再用浏览器打开 [index.html](index.html)。如需在图录里查看原版无字 4K 静帧，可将[静帧包](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_UHD.zip)解压至工程根目录，或运行 `python -B src/render.py stills` 在本地生成。
 
 | 文件 | 用途 |
 | --- | --- |
+| [DIFU_World_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_4K.mp4) · [DIFU_World_HD.mp4](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_HD.mp4) | 全境版，174 秒，4,176 帧，[校验值](web/v5.0.0.sha256) |
+| [十八层场景包](https://github.com/mangooding/DIFU/releases/download/v5.0.0/DIFU_World_Scenes.zip) | 18 个含人物、机关、环境和动画机位的 GLB 场景，[导出脚本](src/glb5.py) |
 | [DIFU_Bronze_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_4K.mp4) · [DIFU_Bronze_HD.mp4](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_HD.mp4) | 三维版，174 秒，4,176 帧，[校验值](web/v4.0.0.sha256) |
 | [角色模型包](https://github.com/mangooding/DIFU/releases/download/v4.0.0/DIFU_Bronze_Characters.zip) | 18 个带动画的 GLB 模型，[导出脚本](src/glb4.py) |
 | [DIFU_Extended_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_4K.mp4) · [DIFU_Extended_HD.mp4](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_HD.mp4) | 鬼神加长版，174 秒，4,176 帧，[校验值](web/v3.0.0.sha256) |
@@ -48,7 +52,7 @@
 
 ## 从素材重建
 
-三维版见[三维角色和影片重建说明](cast/bronze.md)，加长版见[十八场动作与重建说明](cast/extended.md)，鬼神入境版见[角色动画与重建说明](cast/README.md)。四版共用依赖。下列命令用于重建原版。
+全境版见[十八层世界重建说明](cast/world.md)，三维版见[三维角色和影片重建说明](cast/bronze.md)，加长版见[十八场动作与重建说明](cast/extended.md)，鬼神入境版见[角色动画与重建说明](cast/README.md)。五版共用依赖。下列命令用于重建原版。
 
 仓库随附静帧、透明字版、女声采样和混音母带。渲染无需生成模型、API 密钥或联网。已在 Windows、Python 3.14.2、桌面 OpenGL 3.3 和 FFmpeg 9.0.1 上验证。请先将 FFmpeg 和 ffprobe 加入 PATH，预留 3 GB 以上磁盘空间，在仓库根目录执行以下命令。
 

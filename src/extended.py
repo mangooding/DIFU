@@ -12,6 +12,7 @@ UHD=OUT/'DIFU_Extended_4K.mp4'
 HD=OUT/'DIFU_Extended_HD.mp4'
 SCORE=WORKDIR/'score.wav'
 BRONZE=False
+WORLD=False
 def use_bronze():
     # Both 174-second editions share the negative cut and exact vocal master.
     global BRONZE,WORKDIR,UHD,HD
@@ -21,6 +22,15 @@ def use_bronze():
     if not SCORE.exists():raise FileNotFoundError('Run python src/extended_score.py first')
     UHD=OUT/'DIFU_Bronze_4K.mp4'
     HD=OUT/'DIFU_Bronze_HD.mp4'
+def use_world():
+    global BRONZE,WORLD,WORKDIR,UHD,HD
+    WORLD=BRONZE=True
+    WORKDIR=Path(os.environ.get('DIFU_CACHE',WORK/'world')).resolve()
+    WORKDIR.mkdir(parents=True,exist_ok=True)
+    if not SCORE.exists():raise FileNotFoundError('Run python src/extended_score.py first')
+    place=WORKDIR if 'DIFU_CACHE' in os.environ else OUT.resolve()
+    UHD=place/'DIFU_World_4K.mp4'
+    HD=place/'DIFU_World_HD.mp4'
 ALL=range(1,19)
 SECS=174
 COUNT=SECS*24
@@ -32,10 +42,11 @@ def shot(n):
 def run(ids,check,replace):
     start=time.monotonic()
     if BRONZE:
-        from cinema4 import Studio
+        if WORLD:from cinema5 import Studio
+        else:from cinema4 import Studio
         stage=Studio(640 if check else 3840)
     else:stage=Ritual(640 if check else 3840)
-    positions=[11,43,72,90,131]
+    positions=[13,36,70,106,126] if WORLD else [11,43,72,90,131]
     if check:
         grid=Image.new('RGB',(5*352,6*198))
     for n in ids:
@@ -53,8 +64,8 @@ def run(ids,check,replace):
                 grid.save(WORKDIR/f'test{(n-1)//6}.jpg',quality=93)
             else:
                 enc.push(pixels)
-                if (n,j)==((14,75) if BRONZE else (4,72)):
-                    Image.frombytes('RGBA',stage.size,pixels).convert('RGB').resize((1920,1080),Image.Resampling.LANCZOS).save(ROOT/('art/bronze.jpg' if BRONZE else 'art/extended.jpg'),quality=94,subsampling=0)
+                if (n,j)==((14,70) if WORLD else (14,75) if BRONZE else (4,72)):
+                    Image.frombytes('RGBA',stage.size,pixels).convert('RGB').resize((1920,1080),Image.Resampling.LANCZOS).save(ROOT/('art/world.jpg' if WORLD else 'art/bronze.jpg' if BRONZE else 'art/extended.jpg'),quality=94,subsampling=0)
         if not check:
             enc.close()
             del enc, pixels
@@ -139,7 +150,7 @@ def join(replace):
     temp=UHD.with_suffix('.mux.mp4')
     ffmpeg('-f','concat','-safe',0,'-i',edit,'-i',SCORE,'-f','ffmetadata','-i',mark(),'-map_chapters',2,
         '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-ar',48000,
-        '-metadata','title=地府·十八层  /  DIFU · '+('BRONZE' if BRONZE else 'EXTENDED'),'-metadata','comment='+CREDIT,'-movflags','+faststart',temp)
+        '-metadata','title=地府·十八层  /  DIFU · '+('WORLD' if WORLD else 'BRONZE' if BRONZE else 'EXTENDED'),'-metadata','comment='+CREDIT,'-movflags','+faststart',temp)
     inspect(temp,3840)
     temp.replace(UHD)
 
@@ -152,6 +163,9 @@ def web(replace):
         '-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-color_range','tv','-c:a','copy','-movflags','+faststart',temp)
     inspect(temp,1920)
     temp.replace(HD)
+    if WORLD:
+        base=HD.parent.as_uri()+'/' if HD.parent!=OUT.resolve() else 'output/'
+        (OUT/'world.local.js').write_text('window.DIFU_WORLD_BASE='+json.dumps(base)+';\n',encoding='ascii')
 
 def verify():
     lines=[]
@@ -159,7 +173,7 @@ def verify():
         inspect(dest,width,width==3840)
         with dest.open('rb') as f:
             lines.append(hashlib.file_digest(f,'sha256').hexdigest()+'  '+dest.name)
-    (ROOT/('web/v4.0.0.sha256' if BRONZE else 'web/v3.0.0.sha256')).write_text('\n'.join(lines)+'\n',encoding='ascii',newline='\n')
+    (ROOT/('web/v5.0.0.sha256' if WORLD else 'web/v4.0.0.sha256' if BRONZE else 'web/v3.0.0.sha256')).write_text('\n'.join(lines)+'\n',encoding='ascii',newline='\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
@@ -167,8 +181,10 @@ if __name__=='__main__':
     p.add_argument('--layers',type=int,nargs='+',choices=ALL)
     p.add_argument('--replace',action='store_true')
     p.add_argument('--bronze',action='store_true')
+    p.add_argument('--world',action='store_true')
     args=p.parse_args()
-    if args.bronze:use_bronze()
+    if args.world:use_world()
+    elif args.bronze:use_bronze()
     for step in args.steps:
         if step in ('proof','render'):run(args.layers or list(ALL),step=='proof',args.replace)
         elif step=='mux':join(args.replace)
