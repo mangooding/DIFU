@@ -38,9 +38,13 @@ h1{font:normal 24px/1.35 var(--serif);letter-spacing:.19em}
 .link{gap:8px;letter-spacing:.08em;justify-content:center}
 .link svg{width:18px;height:18px}
 .controls .link{border-left:1px solid var(--line);padding-left:24px}
-.other-film{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;color:var(--gold);letter-spacing:.06em;padding:0 14px;min-height:36px;border:1px solid #d1b38280;border-radius:3px}
-.other-film svg{width:17px;height:17px}
-.other-film:is(:hover,:focus-visible){color:var(--ink);background:var(--gold)}
+.realms{display:flex;align-items:center;gap:19px;font:16px var(--serif);letter-spacing:.1em;color:#d6c7af;white-space:nowrap}
+.realms :is(a,span){position:relative;line-height:42px}
+.realms [aria-current],.realms a:is(:hover,:focus-visible){color:var(--gold)}
+.realms [aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:5px;height:5px;background:#df7947;transform:translate(-65%,-50%) rotate(45deg)}
+.realms .cycle{display:inline-flex;align-items:center;gap:8px;padding:0 13px;line-height:34px;color:var(--gold);border:1px solid #d1b38280;border-radius:3px;font-size:14px}
+.realms .cycle::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid currentColor}
+.realms .cycle:is(:hover,:focus-visible){background:var(--gold);color:var(--ink)}
 .cinema{position:relative;isolation:isolate;background:#000;width:100%;box-shadow:0 20px 60px #0007}
 video{display:block;object-fit:contain;aspect-ratio:16/9;width:100%;max-height:max(340px,calc(100vh - 218px));max-height:max(340px,calc(100svh - 218px));background:black}
 video:fullscreen{max-height:none;height:100%;width:100%;object-fit:contain}
@@ -91,9 +95,9 @@ figcaption{padding:16px 0 0}
 .grid button:is([aria-current],:hover){color:var(--gold);background:#d1b38212}
 .grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
 .grid h3:first-child{border:0;margin:0;padding-top:2px}
-@media(max-width:1280px){.brand .latin{display:none}}
+@media(max-width:1420px){.brand .latin{display:none}}
 @media(max-width:1100px){#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
-@media(max-width:960px){
+@media(max-width:1080px){
  header.rail{flex-wrap:wrap;padding:13px 0;row-gap:12px}
  .editions{order:3;width:100%}.editions button{flex:1;min-height:38px;padding:0 6px}
  video{max-height:max(285px,calc(100svh - 263px))}
@@ -112,13 +116,17 @@ figcaption{padding:16px 0 0}
 }
 @media(max-width:400px){.seal,.tick,.bar .index{display:none}#chapters time{letter-spacing:0}.grid{grid-template-columns:repeat(2,1fr)}.caption{font-size:16px}.icon{width:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:830px){.other-film{padding:0 10px;gap:6px}}
-@media(max-width:580px){.other-film{padding:0 8px;font-size:12px;letter-spacing:.02em}}
+@media(max-width:830px){.realms{gap:13px;font-size:15px}.realms .cycle{padding:0 10px}}
+@media(max-width:740px){
+ header.rail{flex-wrap:wrap;padding:10px 0;row-gap:5px}
+ header .realms{width:100%;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:4px}
+ .realms .cycle{font-size:14px;line-height:34px}
+}
 @media(max-width:430px){
  header.rail,.controls,.switch{gap:7px}.controls .link{padding-left:7px}
 }
 @media(max-width:370px){
- .brand h1{font-size:16px}.other-film{padding:0 6px}header.rail,.controls,.switch{gap:5px}
+ .brand h1{font-size:16px}header.rail,.controls,.switch{gap:5px}
 }
 @media(max-width:350px){#catalog .detail{display:none}}
 #castNow{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font:15px var(--serif);min-height:40px;white-space:nowrap}
@@ -167,8 +175,13 @@ figcaption{padding:16px 0 0}
         <button aria-pressed="false" data-mode="4K" title="超高清 3840 × 2160">4K</button>
       </div>
       <button class="link" id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 22 22"><path d="M2 2h7v7H2zM13 2h7v7h-7zM2 13h7v7H2zM13 13h7v7h-7z"/></svg><span><span class="detail">逐镜</span>图录</span></button>
-      <a class="other-film" href="https://mangooding.github.io/TIANGONG/" title="观看《天宫·三十三天》">去看天宫<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16m-6-6 6 6-6 6"/></svg></a>
     </div>
+    <nav class="realms" aria-label="三界放映">
+      <a href="../TIANGONG/index.html" title="观看《天宫·三十三天》">天宫</a>
+      <a href="../RENJIAN/index.html" title="观看《人间·二十四节气》">人间</a>
+      <span aria-current="page">地府</span>
+      <a class="cycle" href="../RENJIAN/index.html#cycle" title="地府、人间、天宫连续放映">三界连映</a>
+    </nav>
   </header>
   <div class="cinema">
     <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 鬼神入境版"></video>
