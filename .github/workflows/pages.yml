@@ -7,6 +7,7 @@ on:
       - '.github/workflows/pages.yml'
       - 'web/**'
       - 'index.html'
+      - 'registry/**'
       - 'art/*.png'
       - 'audio/score.wav'
   workflow_dispatch:

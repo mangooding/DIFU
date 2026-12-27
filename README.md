@@ -16,6 +16,10 @@
 
 ## 观看与图录
 
+**[鬼神驻籍录 · 在线翻阅](https://mangooding.github.io/DIFU/registry/)**　[十八张卡与制版说明](registry/)　每一层都住进了一位鬼神。用浏览器打开 `registry/index.html`，可按左右键或在卡面左右滑动换层。点卡面放大、切换无字原画或保存。点“回看此层”会停在正片对应的一镜，按播放键继续。放映厅和逐镜图录也有通向各层人物卡的入口。
+
+角色取意于民间传说，驻层、职司、器物和故事均为本片虚构。十八张卡按正片第 11 至 28 镜编排，卡面和原画可独立查看。原有 MP4 保持不变。
+
 [在线放映厅](https://mangooding.github.io/DIFU/)默认播放 1080p。右上角可切换清晰度，点“逐镜图录”可以选中任意一层、查看原图或从该镜播放。按空格播放与暂停，左右键切镜，F 全屏。网页版由 [GitHub Actions](.github/workflows/pages.yml) 在部署时生成适合在线播放的 MP4，下载按钮保留原版成片。
 
 离线观看时，从 [Releases](https://github.com/mangooding/DIFU/releases/latest) 下载影片，放入 `output/`，再用浏览器打开 [index.html](index.html)。如需在图录里查看无字 4K 静帧，可将[静帧包](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_UHD.zip)解压至工程根目录，或运行 `python -B src/render.py stills` 在本地生成。

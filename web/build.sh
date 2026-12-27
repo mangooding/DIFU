@@ -5,6 +5,14 @@ set -euo pipefail
 mkdir _site
 mkdir _site/{output,art,audio}
 cp index.html _site/
+mkdir _site/registry
+cp registry/{index.html,registry.css,marks.js,roll.js,view.js} _site/registry/
+cp -R registry/{cards,plates,thumbs} _site/registry/
+for i in {01..18}; do
+  test -s "_site/registry/cards/$i.jpg"
+  test -s "_site/registry/plates/$i.png"
+  test -s "_site/registry/thumbs/$i.jpg"
+done
 cp art/*.png _site/art/
 cp audio/score.wav _site/audio/
 unzip -q output/DIFU_UHD.zip 'UHD/*.png' -d _site/

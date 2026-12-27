@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><title>地府 · 十八层 | 鬼神驻籍录</title>
+<style>
+*{box-sizing:border-box}body{width:3840px;padding:0 84px;margin:0;background:radial-gradient(ellipse at 47% 0%,#302419,#12110f 48%,#0c0c0b);color:#eed6ab;font:42px STZhongsong,"Songti SC",SimSun,serif;letter-spacing:.16em}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:246px}header i{height:2px;background:#caa26388;flex:1;margin:0 87px 0 68px;position:relative}
+header i:after,header i:before{content:"";position:absolute;width:18px;height:18px;top:-8px;transform:rotate(45deg);background:#cda365}
+header i:before{left:0}header i:after{right:0}
+header b{font:117px STXingkai,"华文行楷",STKaiti,KaiTi,serif;letter-spacing:.18em;color:#fff0ca}
+header em{margin-left:24px;font:40px/1.08 STKaiti,KaiTi,serif;letter-spacing:0;padding:9px;background:#923422;color:#ffddae;outline:3px solid #b24e37;outline-offset:4px;border:2px solid #ef8566;transform:rotate(-4deg)}
+main{display:grid;grid-template-columns:repeat(6,592px);gap:24px}
+img{width:592px;display:block;height:888px;box-shadow:0 9px 20px #0007}
+footer{height:137px;color:#c6af90;font-size:30px}
+small{font:34px Georgia,serif;letter-spacing:.28em}
+</style>
+<header><span>地府 · 十八层</span><i></i><b>鬼神驻籍录</b><em>酆<br>都</em><i></i><small>DIFU　 /　 XVIII</small></header>
+<main></main>
+<footer><span>人物取意于民间传说，驻层与故事为本片虚构。</span><span>地府 · 十八层　　｜　　人物卡全十八张</span></footer>
+<script src="roll.js"></script>
+<script>
+for (const r of residents){
+  const image=new Image();image.alt=r.depth+" · "+r.name;image.src="cards/"+r.id+".jpg";
+  document.querySelector("main").append(image);
+}
+</script></html>

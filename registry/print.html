@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>驻籍司 · 人物卡制版</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;color:#edcf93;background:#100f0d;font-family:STZhongsong,"Songti SC",SimSun,serif}
+body{width:1024px;height:1536px;overflow:hidden;position:relative}
+#painting,#wash,#edge{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wash{background:linear-gradient(0deg,#080909 0%,#090807f0 6%,#090807f2 10%,#090907b8 20%,#09090726 34%,transparent 45%),radial-gradient(ellipse 80% 73% at 50% 43%,transparent 52%,#0a0a0855 85%,#060605bd)}
+#edge{filter:drop-shadow(0 2px 3px #000a)}
+#title{position:absolute;top:28px;left:67px;width:121px;text-align:center;padding-top:40px;height:338px;filter:drop-shadow(0 6px 8px #0007)}
+#title>svg{position:absolute;top:0;left:0;z-index:-1}
+#digits{font:32px/1 Georgia,serif;letter-spacing:.08em;color:#f7d698}
+#layer{font-size:55px;color:#ffe4ad;line-height:1.18;margin:33px auto 0;width:1em}
+#census{position:absolute;right:66px;top:119px;display:flex;align-items:center;flex-direction:column;gap:15px;filter:drop-shadow(0 1px 6px #160c05) drop-shadow(1px 1px 3px #050403);text-shadow:0 1px 4px #090805}
+#census span{writing-mode:vertical-rl;font-size:27px;letter-spacing:.26em;color:#ffedcf}
+#namebar{position:absolute;bottom:239px;left:76px;display:flex;align-items:center;gap:29px}
+#name{font:158px/1 STXingkai,"华文行楷",STKaiti,KaiTi,serif;letter-spacing:.015em;background:linear-gradient(#fff8dc 10%,#fae4b4 55%,#d3aa6c 100%);background-clip:text;color:transparent;filter:drop-shadow(1px 4px 5px #0008)}
+#office{width:53px;padding:12px 0 10px;font:33px/1.12 STKaiti,KaiTi,serif;background:linear-gradient(55deg,#922516,#ad3721);color:#ffdfb6;border:2px solid #ea9b61;outline:3px solid #872618;transform:rotate(1.6deg);text-align:center;border-radius:4px;box-shadow:inset 0 0 7px #501817}
+#crest{position:absolute;bottom:229px;right:89px;width:150px;text-align:center}
+#round{display:grid;place-items:center;border:2px solid #d9b578b0;outline:1px solid #cea365;outline-offset:5px;width:122px;height:122px;border-radius:100%;margin:0 auto 23px;background:radial-gradient(#090807a6,#2f2416a0)}
+#round svg{width:95px}
+#relic{font-size:27px;letter-spacing:.26em;text-indent:.26em}
+#quote{position:absolute;left:89px;bottom:134px;margin:0;font:40px/1.3 STKaiti,KaiTi,serif;letter-spacing:.065em;color:#f3e8d3;}
+#foot{position:absolute;bottom:62px;left:119px;right:115px;display:flex;align-items:center;justify-content:space-between;color:#cbac77;font-size:25px;letter-spacing:.19em}
+#foot b{font:21px Georgia,serif;letter-spacing:.21em}
+#foot i{flex:auto;height:1px;background:#d4b2748c;margin:0 29px;position:relative}
+#foot i:after{content:"";position:absolute;left:calc(50% - 5px);top:-5px;width:11px;height:11px;transform:rotate(45deg);background:#cfb17c;border:1px solid #241b17;box-shadow:0 0 0 5px #0b0a08}
+</style>
+<img id="painting" alt=""><div id="wash"></div>
+<svg id="edge" viewBox="0 0 1024 1536" stroke="#d9b47a" stroke-width="1.8" fill="none" aria-hidden="true">
+  <defs>
+    <g id="corner">
+      <path d="M28 159V28H159M28 68h22V50h18V28M38 120V78h20V58h20V38h42M28 98h10m60-70v10"/>
+      <path d="M28 28h14v14H28zM69 69h19V51M69 69v19H51M70 95h25V70"/>
+      <path d="m84 77 7 7-7 7-7-7Z" fill="#d9b47a" stroke="none"/>
+    </g>
+  </defs>
+  <path opacity=".78" d="M28 1480V56m968 1424V56M56 28h912M56 1508h912"/>
+  <path opacity=".58" stroke-width="1" d="M38 1426V110m948 1316V110M110 38h804M110 1498h804"/>
+  <path d="M28 159V28H67M38 120V38H67M28 67h22V50h17M28 28h14v14H28z"/><use href="#corner" transform="translate(1024) scale(-1 1)"/><use href="#corner" transform="translate(0 1536) scale(1 -1)"/><use href="#corner" transform="translate(1024 1536) scale(-1 -1)"/>
+</svg>
+<div id="title">
+  <svg width="121" height="338" viewBox="0 0 121 338" fill="none">
+    <path d="M1 1H120V270L60.5 318 1 270Z" fill="#0e0d0b" fill-opacity=".93" stroke="#d6b57c" stroke-width="2"/>
+    <path d="M9 10H112V266L60.5 307 9 266Z" stroke="#a8885a"/>
+    <path d="M26 87h24m21 0h24M25 261l35.5 27 35.5-27" stroke="#cda76b" stroke-width="1.5"/>
+    <path d="m60.5 80 7 7-7 7-7-7Z" fill="#dfb981"/><circle cx="60.5" cy="264" r="8" fill="#ba4225" stroke="#ed9e5a"/>
+  </svg>
+  <div id="digits"></div><div id="layer"></div>
+</div>
+<div id="census"><svg width="41" height="41" viewBox="0 0 40 40" fill="none" stroke="#f5d49b" stroke-width="1.3"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="14" stroke-dasharray="13 1.66"/><circle cx="20" cy="20" r="9"/><path d="M20 2v10m0 16v10M4 11l9 5m14 8 9 5M4 29l9-5m14-8 9-5"/><circle cx="20" cy="20" r="4" fill="#e06545" stroke="none"/></svg><span id="ordinal"></span></div>
+<div id="namebar"><div id="name"></div><div id="office"></div></div>
+<div id="crest"><div id="round"></div><div id="relic"></div></div>
+<p id="quote"></p>
+<div id="foot"><span>地府 · 十八层</span><i></i><b>DIFU　 /　 XVIII</b></div>
+<script src="roll.js"></script><script src="marks.js"></script>
+<script>
+const r=residents[Number(location.hash.slice(1)||1)-1]||residents[0];
+const byId=k=>document.getElementById(k);
+byId('painting').src='plates/'+r.id+'.png';
+byId('painting').alt=r.alt;
+byId('digits').textContent=r.id;
+byId('layer').textContent=r.depth;
+byId('ordinal').textContent='第'+r.ordinal+'层';
+byId('round').innerHTML=depthMark(r.n);
+for(const k of ['name','quote','office','relic'])byId(k).textContent=r[k];
+</script>
+</html>

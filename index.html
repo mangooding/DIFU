@@ -111,6 +111,32 @@ figcaption{padding:16px 0 0}
  .brand h1{font-size:16px}.other-film{padding:0 6px}header.rail,.controls,.switch{gap:5px}
 }
 @media(max-width:350px){#catalog .detail{display:none}}
+#castNow{display:inline-flex;align-items:center;gap:7px;color:var(--gold);font:15px var(--serif);min-height:40px;white-space:nowrap}
+#castNow svg{width:17px;color:var(--gold)}
+#castNow:hover,#residentLink:hover{color:#fff1d7}
+.castBand{margin:28px 0 0;display:flex;position:relative;isolation:isolate;align-items:center;height:124px;overflow:hidden;border-block:1px solid #e8be785c;background:#141311}
+.castBand .intro{padding-left:clamp(18px,3vw,60px);text-shadow:0 2px 9px #000;display:grid;gap:8px}
+.castBand .intro strong{font:26px/1.25 var(--serif);letter-spacing:.16em}
+.castBand .intro small{color:#dbbd90;font-size:14px;letter-spacing:.13em}
+.castBand svg{width:19px;margin-left:9px}
+.portraits{position:absolute;inset:0 0 0 22%;display:flex;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 19%,#000)}
+.portraits img{height:100%;width:14.2857%;object-fit:cover;object-position:50% 23%;filter:saturate(.73) brightness(.83);transition:filter .3s}
+.castBand:hover img{filter:none}
+#residentLink{color:var(--gold);display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding:10px 0;margin-bottom:10px;font:17px var(--serif);letter-spacing:.08em}
+#residentLink img{width:43px;height:46px;object-fit:cover;object-position:center 20%}
+#residentLink small{margin-left:auto;letter-spacing:.05em;font-size:13px}
+@media(max-width:830px){
+ .castBand{height:98px;margin-top:20px}.portraits{left:25%}.portraits img{width:20%}.portraits img:nth-child(n+6){display:none}
+ .castBand .intro strong{font-size:22px}.castBand .intro small{font-size:12px}
+}
+@media(max-width:580px){
+ .castBand{height:87px}.castBand .intro{padding-left:12px}.castBand .intro strong{font-size:17px}.portraits{left:34%}.portraits img{width:33.3333%}.portraits img:nth-child(n+4){display:none}
+ .castBand svg{width:14px;margin-left:3px}.castBand .intro small{letter-spacing:.03em}
+ #castNow{font-size:13px;gap:4px}#castNow svg,.bar .tick,.bar .info .link svg{display:none}
+ .bar .info{gap:10px}.bar .info .link{font-size:13px}#elapsed{font-size:11px;letter-spacing:0}
+ #residentLink{font-size:15px}
+}
+@media(max-width:408px){.bar #current{display:none}}
 </style>
 </head>
 <body>
@@ -136,9 +162,14 @@ figcaption{padding:16px 0 0}
   <p id="notice" role="alert" hidden></p>
   <div class="rail bar">
     <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
+    <a id="castNow" href="registry/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM9 5v4M8 18h8"/><circle cx="13" cy="10" r="2.5"/></svg><span id="castName">鬼神驻籍录</span> ↗</a>
     <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:24</time></div>
   </div>
   <nav aria-label="分章放映" id="chapters"></nav>
+  <a class="castBand" href="registry/index.html" aria-label="打开鬼神驻籍录，查阅十八层人物卡">
+    <span class="intro"><strong>鬼神驻籍录</strong><small>十八层人物卡<svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></small></span>
+    <span class="portraits" id="portraits" aria-hidden="true"></span>
+  </a>
   <article>
     <div><h2>一滴雨落下，要多久？</h2><span class="latin">01′24″　/　24 FPS　/　STEREO</span></div>
     <div class="note">
@@ -163,12 +194,14 @@ figcaption{padding:16px 0 0}
           <div class="group"><button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button><button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
         </div>
         <p id="desc"></p>
+        <a id="residentLink" hidden><img id="residentPic" alt=""><span id="residentName"></span><small>查看人物卡 ↗</small></a>
         <div class="rail"><div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div><button class="jump" id="jump">从此镜播放</button></div>
       </figcaption>
     </figure>
     <nav aria-label="镜头目录" class="grid" id="grid"></nav>
   </div>
 </dialog>
+<script src="registry/roll.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -217,6 +250,11 @@ const notes=[
  "漆黑的水面，收起最后一缕光。"
 ];
 const chapterButtons=[],tiles=[];
+const castURL=r=>"registry/index.html"+(r?"#"+r.id:"");
+for(const n of [10,4,16,7,13,8,15]){
+ const img=new Image();img.loading="lazy";img.alt="";
+ img.src="registry/thumbs/"+pad(n)+".jpg";$("portraits").append(img);
+}
 let at=0,active=-1,selected=0,resume=false,queued=null,mode="HD",generation=0;
 function locate(seconds){let i=0;while(i+1<starts.length&&starts[i+1]<=seconds+.0001)i++;return i}
 function display(t){
@@ -226,6 +264,10 @@ function display(t){
  active=at;
  $("current").textContent=pad(at+1)+" / 34";
  $("name").textContent=legend(at);
+ const resident=residents[at-10];
+ $("castName").textContent=resident?resident.name:"鬼神驻籍录";
+ $("castNow").href=castURL(resident);
+ $("castNow").title=resident?"查看"+resident.name+"的人物卡":"查阅十八位鬼神的人物卡";
  chapterButtons.forEach((button,j)=>{
   if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??names.length))button.setAttribute("aria-current","step");
   else button.removeAttribute("aria-current");
@@ -287,6 +329,13 @@ function choose(i,fromList=false){
  $("uhd").href="UHD/"+id+".png";
  $("caption").textContent=legend(selected);
  $("desc").textContent=notes[selected];
+ const person=residents[selected-10];
+ $("residentLink").hidden=!person;
+ if(person){
+  $("residentPic").src="registry/thumbs/"+person.id+".jpg";
+  $("residentName").textContent=person.name+" · "+person.office;
+  $("residentLink").href=castURL(person);
+ }
  $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
  tiles.forEach((b,j)=>{if(j===selected)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
  if(matchMedia("(max-width:830px)").matches){if(fromList||book.scrollTop)book.scrollTop=0}
@@ -323,7 +372,15 @@ document.addEventListener("keydown",e=>{
   else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();
  }
 });
-display(0);
+function openDepth(){
+ const person=residents.find(r=>location.hash==="#depth-"+r.id);
+ if(!person)return;
+ resume=false;if(book.open)book.close();
+ film.pause();jump(person.n+9,false);
+ $("start").hidden=true;
+}
+display(0);openDepth();
+window.addEventListener("hashchange",openDepth);
 </script>
 </body>
 </html>
