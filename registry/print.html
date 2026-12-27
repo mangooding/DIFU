@@ -55,16 +55,20 @@ body{width:1024px;height:1536px;overflow:hidden;position:relative}
 <div id="crest"><div id="round"></div><div id="relic"></div></div>
 <p id="quote"></p>
 <div id="foot"><span>地府 · 十八层</span><i></i><b>DIFU　 /　 XVIII</b></div>
-<script src="roll.js"></script><script src="marks.js"></script>
+<script src="roll.js"></script><script src="courts.js"></script><script src="layer-guests.js"></script><script src="register.js"></script><script src="marks.js"></script>
 <script>
-const r=residents[Number(location.hash.slice(1)||1)-1]||residents[0];
+const r=ghosts[Number(location.hash.slice(1)||1)-1]||ghosts[0];
 const byId=k=>document.getElementById(k);
-byId('painting').src='plates/'+r.id+'.png';
+byId('painting').src=plate(r);
+if(r.n>18)byId('painting').style.objectPosition="50% 10%";
 byId('painting').alt=r.alt;
 byId('digits').textContent=r.id;
-byId('layer').textContent=r.depth;
-byId('ordinal').textContent='第'+r.ordinal+'层';
-byId('round').innerHTML=depthMark(r.n);
+byId('layer').textContent=r.floor?r.depth:(r.kind==="殿主"?"殿主":"殿属");
+byId('ordinal').textContent=r.floor?floorName(r.floor).split(" · ")[0]:courtName(r.hall);
+byId('round').innerHTML=spiritMark(r);
+if(r.name.length>=4)byId('name').style.fontSize=(565/r.name.length)+"px";
+if(r.quote.length>=20)byId('quote').style.fontSize=(790/r.quote.length)+"px";
+if(r.relic.length===4)byId('relic').style.letterSpacing=".1em";
 for(const k of ['name','quote','office','relic'])byId(k).textContent=r[k];
 </script>
 </html>

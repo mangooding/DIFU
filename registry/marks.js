@@ -92,3 +92,22 @@ function depthMark(n) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
     marks[n - 1]() + '</svg>';
 }
+
+function spiritMark(r){
+  if(r.n<=18)return depthMark(r.n);
+  const symbols=[
+    'M12 37h40v13H12zM16 44h32M20 37V25h24v12M26 25v-9l6-7 6 7v9M32 12v8',
+    'M20 25a12 12 0 1 0 24 0 12 12 0 1 0-24 0M26 23q1-4 5-5M9 42q6-6 12 0t12 0t12 0t11 0M9 50q6-6 12 0t12 0t12 0t11 0',
+    'M14 14h35v34H14a4 4 0 0 1 0-8h35M14 14a4 4 0 0 0-4 4v26M21 21h20M21 27h20M21 33h10M49 14a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4',
+    'M32 10v40M11 19h42M17 19 7 39h20L17 19M47 19 37 39h20L47 19M8 39q9 13 18 0m12 0q9 13 18 0M20 53h24M27 14l5-6 5 6',
+    'M24 53 21 15q11-12 22 0l-3 38ZM25 42h14M26 47h12M32 17v18m-5-6 5 6 5-6',
+    'M9 51V24h6v6h6v-6h6v6h10v-6h6v6h6v-6h6v27ZM26 51V41q6-10 12 0v10M16 39h3m26 0h3M14 18q15 0 18-10 3 10 18 10Z',
+    'M9 48l12-22 5 8 9-24 11 22 4-5 6 21ZM18 41l5-7m7-9 7 4 5-6M13 54h39',
+    'M20 15h24M32 7v8M22 15c-16 7-16 24 0 31h20c16-7 16-24 0-31M24 15q-11 16 0 31m16-31q11 16 0 31M32 15v31m-12 4h24M32 50v8',
+    'M32 49Q9 34 32 9q23 25 0 40ZM32 49Q6 49 7 22q11 1 15 8m10 19q26 0 25-27-11 1-15 8M15 53h34M32 26v23',
+    'M9 32a23 23 0 1 0 46 0 23 23 0 1 0-46 0M25 32a7 7 0 1 0 14 0 7 7 0 1 0-14 0M25 32H9m30 0h16M29 26 20 12m15 14 9-14M29 38 20 52m15-14 9 14'
+  ];
+  const mark=symbols[r.n-19];
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+
+    (mark?'<path d="'+mark+'"/>':'<path d="M14 19 32 8l18 11v26L32 56 14 45Z"/><text x="32" y="41" fill="currentColor" stroke="none" text-anchor="middle" font-size="25" font-family="STKaiti,KaiTi,serif">'+r.relic[0]+'</text>')+'</svg>';
+}

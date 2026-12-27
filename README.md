@@ -16,7 +16,9 @@
 
 ## 观看与图录
 
-**[鬼神驻籍录 · 在线翻阅](https://mangooding.github.io/DIFU/registry/)**　[十八张卡与制版说明](registry/)　每一层都住进了一位鬼神。用浏览器打开 `registry/index.html`，可按左右键或在卡面左右滑动换层。点卡面放大、切换无字原画或保存。点“回看此层”会停在正片对应的一镜，按播放键继续。放映厅和逐镜图录也有通向各层人物卡的入口。
+**[鬼神驻籍录 · 72 张鬼神卡](https://mangooding.github.io/DIFU/registry/)**　[十殿阎罗](https://mangooding.github.io/DIFU/registry/#kings) · [判官](https://mangooding.github.io/DIFU/registry/#judges) · [阴差](https://mangooding.github.io/DIFU/registry/#guards) · [十八层](https://mangooding.github.io/DIFU/registry/#floors) · [制版说明](registry/)
+
+点进一殿或一层，可查同驻者；也能按姓名、别称和信物查找。用方向键或横滑卡面翻页，点卡面可放大和切换无字画稿。点回看会停在正片对应的一镜，按播放键继续。十位殿主共用「十王」一镜。放映厅与逐镜图录均有通向人物卡的入口。
 
 角色取意于民间传说，驻层、职司、器物和故事均为本片虚构。十八张卡按正片第 11 至 28 镜编排，卡面和原画可独立查看。原有 MP4 保持不变。
 

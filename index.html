@@ -166,8 +166,8 @@ figcaption{padding:16px 0 0}
     <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:24</time></div>
   </div>
   <nav aria-label="分章放映" id="chapters"></nav>
-  <a class="castBand" href="registry/index.html" aria-label="打开鬼神驻籍录，查阅十八层人物卡">
-    <span class="intro"><strong>鬼神驻籍录</strong><small>十八层人物卡<svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></small></span>
+  <a class="castBand" href="registry/index.html" aria-label="打开鬼神驻籍录，查阅十殿与十八层的七十二张鬼神卡">
+    <span class="intro"><strong>鬼神驻籍录</strong><small>十殿 · 十八层 · 72 张<svg viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></small></span>
     <span class="portraits" id="portraits" aria-hidden="true"></span>
   </a>
   <article>
@@ -194,7 +194,7 @@ figcaption{padding:16px 0 0}
           <div class="group"><button id="prev" class="icon" aria-label="上一镜"><svg viewBox="0 0 24 24"><path d="M21 12H3l7-7m-7 7 7 7"/></svg></button><button id="next" class="icon" aria-label="下一镜"><svg viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></svg></button></div>
         </div>
         <p id="desc"></p>
-        <a id="residentLink" hidden><img id="residentPic" alt=""><span id="residentName"></span><small>查看人物卡 ↗</small></a>
+        <a id="residentLink" hidden><img id="residentPic" alt=""><span id="residentName"></span><small>鬼神卡 ↗</small></a>
         <div class="rail"><div class="group"><a class="link" href="art/01.png" target="_blank" rel="noopener" id="raw">原画 ↗</a><a class="link" href="UHD/01.png" target="_blank" rel="noopener" id="uhd">无字 4K ↗</a></div><button class="jump" id="jump">从此镜播放</button></div>
       </figcaption>
     </figure>
@@ -202,6 +202,9 @@ figcaption{padding:16px 0 0}
   </div>
 </dialog>
 <script src="registry/roll.js"></script>
+<script src="registry/courts.js"></script>
+<script src="registry/layer-guests.js"></script>
+<script src="registry/register.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -250,8 +253,11 @@ const notes=[
  "漆黑的水面，收起最后一缕光。"
 ];
 const chapterButtons=[],tiles=[];
-const castURL=r=>"registry/index.html"+(r?"#"+r.id:"");
-for(const n of [10,4,16,7,13,8,15]){
+const castURL=i=>{
+ const list=shotPeople(i);
+ return "registry/index.html"+(!list.length?"":list.length===1?"#"+list[0].id:"#"+shotGroup(i));
+};
+for(const n of [23,4,8,18,10,7,52]){
  const img=new Image();img.loading="lazy";img.alt="";
  img.src="registry/thumbs/"+pad(n)+".jpg";$("portraits").append(img);
 }
@@ -264,10 +270,10 @@ function display(t){
  active=at;
  $("current").textContent=pad(at+1)+" / 34";
  $("name").textContent=legend(at);
- const resident=residents[at-10];
- $("castName").textContent=resident?resident.name:"鬼神驻籍录";
- $("castNow").href=castURL(resident);
- $("castNow").title=resident?"查看"+resident.name+"的人物卡":"查阅十八位鬼神的人物卡";
+ const people=shotPeople(at);
+ $("castName").textContent=at===6?"十殿阎罗":people.length?"鬼神卡 · "+people.length:"鬼神驻籍录";
+ $("castNow").href=castURL(at);
+ $("castNow").title=people.length?people.map(r=>r.name).join("、"):"查阅全部鬼神卡";
  chapterButtons.forEach((button,j)=>{
   if(at>=chapters[j][0]&&at<(chapters[j+1]?.[0]??names.length))button.setAttribute("aria-current","step");
   else button.removeAttribute("aria-current");
@@ -329,12 +335,12 @@ function choose(i,fromList=false){
  $("uhd").href="UHD/"+id+".png";
  $("caption").textContent=legend(selected);
  $("desc").textContent=notes[selected];
- const person=residents[selected-10];
+ const people=shotPeople(selected),person=people[0];
  $("residentLink").hidden=!person;
  if(person){
   $("residentPic").src="registry/thumbs/"+person.id+".jpg";
-  $("residentName").textContent=person.name+" · "+person.office;
-  $("residentLink").href=castURL(person);
+  $("residentName").textContent=selected===6?"十殿阎罗":people.length===1?person.name+" · "+person.office:people.length===2?people.map(r=>r.name).join(" · "):person.name+"等 "+people.length+" 位";
+  $("residentLink").href=castURL(selected);
  }
  $("jump").textContent=stamp(starts[selected])+"　从此镜播放";
  tiles.forEach((b,j)=>{if(j===selected)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
@@ -373,11 +379,11 @@ document.addEventListener("keydown",e=>{
  }
 });
 function openDepth(){
- const person=residents.find(r=>location.hash==="#depth-"+r.id);
+ const person=ghosts.find(r=>location.hash==="#depth-"+r.id);
  if(!person)return;
  resume=false;if(book.open)book.close();
- film.pause();jump(person.n+9,false);
- $("start").hidden=true;
+ film.pause();jump(person.shot,false);
+ $("start").hidden=false;
 }
 display(0);openDepth();
 window.addEventListener("hashchange",openDepth);

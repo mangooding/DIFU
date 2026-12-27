@@ -6,11 +6,15 @@ mkdir _site
 mkdir _site/{output,art,audio}
 cp index.html _site/
 mkdir _site/registry
-cp registry/{index.html,registry.css,marks.js,roll.js,view.js} _site/registry/
+cp registry/{index.html,registry.css,marks.js,roll.js,courts.js,layer-guests.js,register.js,view.js} _site/registry/
 cp -R registry/{cards,plates,thumbs} _site/registry/
-for i in {01..18}; do
+for i in {01..72}; do
   test -s "_site/registry/cards/$i.jpg"
-  test -s "_site/registry/plates/$i.png"
+  if (( 10#$i <= 18 )); then
+    test -s "_site/registry/plates/$i.png"
+  else
+    test -s "_site/registry/plates/$i.webp"
+  fi
   test -s "_site/registry/thumbs/$i.jpg"
 done
 cp art/*.png _site/art/

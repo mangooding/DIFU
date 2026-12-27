@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="从长舌鬼到崔判官，查阅《地府·十八层》十八位鬼神的驻地、信物与故事。">
+<meta name="description" content="查阅《地府·十八层》的七十二张鬼神卡，从十殿阎罗到十八层驻守者，按殿、层、姓名寻找人物。">
 <title>鬼神驻籍录 · 地府十八层</title>
 <link rel="stylesheet" href="registry.css">
 </head>
@@ -21,7 +21,7 @@
   <header>
     <a class="return" href="../index.html"><svg class="back"><use href="#turn"/></svg><span class="wide">地府·十八层</span><span class="narrow">放映厅</span></a>
     <div class="brand"><i aria-hidden="true">酆<br>都</i>鬼神驻籍录</div>
-    <button id="showAll" aria-haspopup="dialog"><svg><use href="#squares"/></svg><span class="wide">十八层总览</span><span class="narrow">总览</span></button>
+    <button id="showAll" aria-haspopup="dialog"><svg><use href="#squares"/></svg><span class="wide">全部鬼神卡</span><span class="narrow">总览</span></button>
   </header>
   <main>
     <div class="mount">
@@ -32,7 +32,7 @@
       <button class="arrow mobile after" aria-label="下一层" data-step="1"><svg><use href="#turn"/></svg></button>
     </div>
     <section class="file" aria-live="polite" aria-atomic="true">
-      <div class="overline"><span id="depth"></span><i></i><span class="serial"><b id="number"></b> / 18</span></div>
+      <div class="overline"><button id="depth" aria-haspopup="dialog"></button><i></i><span class="serial"><b id="number"></b> / 72</span></div>
       <div class="signature"><h1 id="resident"></h1><span id="office"></span></div>
       <p id="story"></p>
       <div class="props">
@@ -40,29 +40,42 @@
         <div><div>驻 地</div><strong id="place"></strong></div>
         <div><div>信 物</div><strong id="relic"></strong></div>
       </div>
+      <div id="peers"></div>
       <div class="actions">
-        <a id="watch"><svg viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z" fill="currentColor"/></svg>回看此层</a>
-        <a id="download" download><svg><use href="#save"/></svg>保存人物卡</a>
+        <a id="watch"><svg viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z" fill="currentColor"/></svg><span id="watchLabel">回看此层</span></a>
+        <a id="download" download><svg><use href="#save"/></svg>保存鬼神卡</a>
       </div>
       <span class="sr" id="saying"></span>
     </section>
   </main>
-  <nav aria-label="十八层人物">
+  <nav aria-label="鬼神卡">
     <button class="arrow" aria-label="上一层" data-step="-1"><svg class="back"><use href="#turn"/></svg></button>
     <div id="strip"></div>
     <button class="arrow" aria-label="下一层" data-step="1"><svg><use href="#turn"/></svg></button>
   </nav>
-  <footer><span>人物取意于民间传说，驻层、职司与故事为影片虚构。</span><span class="wide">左右键切换　 ·　 点击卡面放大</span></footer>
+  <footer><span>十王名次据《玉历宝钞》，驻殿、驻层与故事为影片设定。</span><span class="wide">左右键切换　 ·　 点击卡面放大</span></footer>
 </div>
 <dialog id="all" aria-labelledby="catalogue">
-  <div class="head"><h2 id="catalogue">十八层总览</h2><button data-close aria-label="关闭总览"><svg><use href="#x"/></svg></button></div>
+  <div class="shelf">
+    <div class="head"><h2 id="catalogue" tabindex="-1" autofocus>鬼神驻籍录 <small id="total" aria-live="polite"></small></h2><a href="../index.html">回放映厅</a><button data-close aria-label="关闭总览"><svg><use href="#x"/></svg></button></div>
+    <div class="filters">
+      <div id="types" role="group" aria-label="按职司筛选">
+        <button data-group="all">全部</button><button data-group="kings">十殿阎罗</button><button data-group="judges">判官</button><button data-group="guards">阴差</button><button data-group="floors">十八层</button>
+      </div>
+      <select id="post" aria-label="选择殿或地狱层"><option value="all">十殿与十八层</option></select>
+      <input type="search" id="find" aria-label="查找鬼神、别名或信物" placeholder="搜鬼神、别名、信物">
+    </div>
+  </div>
+  <div id="where" hidden><button id="before" aria-label="上一处">←</button><span></span><button id="after" aria-label="下一处">→</button></div>
   <div id="directory"></div>
+  <div id="empty" hidden>未查到这位鬼神。<button id="reset">查看全部</button></div>
+  <div class="note">十王名次据<a href="https://zh.wikisource.org/wiki/玉曆寶鈔" target="_blank" rel="noopener">《玉历宝钞》</a>。十殿与十八层分列，人物的驻地、职司和故事为影片创作。</div>
 </dialog>
 <dialog id="lightbox" aria-label="人物卡与无字原画">
   <div class="head"><button id="switch" aria-pressed="false">看无字原画</button><a id="getLarge" download>保存人物卡</a><button data-close aria-label="关闭大图"><svg><use href="#x"/></svg></button></div>
   <img id="large" alt="">
 </dialog>
 <noscript>请在浏览器开启 JavaScript，也可直接打开 cards 文件夹查看人物卡。</noscript>
-<script src="roll.js"></script><script src="marks.js"></script><script src="view.js"></script>
+<script src="roll.js"></script><script src="courts.js"></script><script src="layer-guests.js"></script><script src="register.js"></script><script src="marks.js"></script><script src="view.js"></script>
 </body>
 </html>
