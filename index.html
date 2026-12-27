@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="地府·十八层，跟随一滴雨穿过鬼门、酆都和十八层。84 秒，34 镜，可逐镜观看。">
-<link rel="preload" as="image" href="art/04.png">
+<meta name="description" content="地府·十八层，跟随一滴雨穿过鬼门、酆都和十八层。鬼神入境版 108 秒，原版 84 秒，均可逐镜观看。">
 <title>地府·十八层　DIFU / THE EIGHTEEN DEPTHS</title>
 <style>
 *{box-sizing:border-box}
@@ -20,6 +19,11 @@ svg{vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.3;stroke-
 .frame{width:min(94%,1660px);margin:auto}
 .rail{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header{min-height:78px}
+.editions{display:flex;flex-shrink:0;padding:3px;border:1px solid #d1b38263;border-radius:4px;background:#0c0c0cb3}
+.editions button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:33px;padding:0 14px;border-radius:2px;color:#c9bcaa;white-space:nowrap;font:15px var(--serif);letter-spacing:.05em}
+.editions time{font-size:11px;letter-spacing:.03em;opacity:.84}
+.editions button:hover{background:#d1b3821a;color:var(--gold)}
+.editions button[aria-pressed=true]{background:#d8bb89;color:#221a11}
 .brand,.controls,.switch,.info,.link,.group{display:flex;align-items:center}
 .brand{gap:16px}
 .seal{width:40px;color:var(--gold)}
@@ -87,7 +91,13 @@ figcaption{padding:16px 0 0}
 .grid button:is([aria-current],:hover){color:var(--gold);background:#d1b38212}
 .grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
 .grid h3:first-child{border:0;margin:0;padding-top:2px}
-@media(max-width:1100px){.brand .latin{display:none}#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
+@media(max-width:1280px){.brand .latin{display:none}}
+@media(max-width:1100px){#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
+@media(max-width:960px){
+ header.rail{flex-wrap:wrap;padding:13px 0;row-gap:12px}
+ .editions{order:3;width:100%}.editions button{flex:1;min-height:38px;padding:0 6px}
+ video{max-height:max(285px,calc(100svh - 263px))}
+}
 @media(max-width:830px){
  header{min-height:66px}.brand{gap:9px}.seal{width:30px}h1{font-size:20px}
  .controls{gap:15px}.controls .link{padding-left:14px}.keys{display:none}
@@ -137,6 +147,7 @@ figcaption{padding:16px 0 0}
  #residentLink{font-size:15px}
 }
 @media(max-width:408px){.bar #current{display:none}}
+@media(max-width:380px){.editions button{font-size:14px;gap:5px;letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -145,6 +156,10 @@ figcaption{padding:16px 0 0}
     <div class="brand">
       <svg class="seal" viewBox="0 0 44 44" aria-hidden="true" stroke-width=".85"><circle cx="22" cy="22" r="20"/><circle cx="22" cy="22" r="15.7" stroke-dasharray="15 1.44"/><circle cx="22" cy="22" r="10"/><path d="M22 2v10m0 20v10M4.68 12l8.66 5m17.32 10 8.66 5M4.68 32l8.66-5m17.32-10 8.66-5"/><circle cx="22" cy="22" r="4" fill="#c0543a" stroke="none"/></svg>
       <h1>地府·十八层</h1><span class="latin" lang="en">DIFU　/　THE EIGHTEEN DEPTHS</span>
+    </div>
+    <div class="editions" role="group" aria-label="选择影片版本">
+      <button data-edition="incarnate" aria-controls="film" aria-pressed="true">鬼神入境版 <time datetime="PT108S">01:48</time></button>
+      <button data-edition="original" aria-controls="film" aria-pressed="false">原版 <time datetime="PT84S">01:24</time></button>
     </div>
     <div class="controls">
       <div class="switch" role="group" aria-label="影片清晰度">
@@ -156,14 +171,14 @@ figcaption{padding:16px 0 0}
     </div>
   </header>
   <div class="cinema">
-    <video id="film" playsinline controls preload="metadata" poster="art/04.png" src="output/DIFU_HD.mp4" aria-label="地府·十八层 正片"></video>
+    <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 鬼神入境版"></video>
     <button id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
   </div>
   <p id="notice" role="alert" hidden></p>
   <div class="rail bar">
     <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
     <a id="castNow" href="registry/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM9 5v4M8 18h8"/><circle cx="13" cy="10" r="2.5"/></svg><span id="castName">鬼神驻籍录</span> ↗</a>
-    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:24</time></div>
+    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:48</time></div>
   </div>
   <nav aria-label="分章放映" id="chapters"></nav>
   <a class="castBand" href="registry/index.html" aria-label="打开鬼神驻籍录，查阅十殿与十八层的七十二张鬼神卡">
@@ -171,20 +186,21 @@ figcaption{padding:16px 0 0}
     <span class="portraits" id="portraits" aria-hidden="true"></span>
   </a>
   <article>
-    <div><h2>一滴雨落下，要多久？</h2><span class="latin">01′24″　/　24 FPS　/　STEREO</span></div>
+    <div><h2>一滴雨落下，要多久？</h2><span class="latin" id="specs">01′48″　/　24 FPS　/　STEREO</span></div>
     <div class="note">
       <p>人间的雨还悬在瓦当下。酆都已开了一次城门，一卷生死簿已落了朱。等那滴雨落进掌心，有人走完了十八层。</p>
+      <p id="editionNote"></p>
       <p>《真诰》写罗酆山上与洞中各有六宫，内外同名。片中把两座城悬在彼此的天空。《佛说十八泥犁经》以百年取走一粒芥子计时。镜头越往下走，时间越短，一瞬间便掠过一座人世。</p>
       <p>十八层依民间流传的次序展开。十王的厅堂、地藏的愿与孟婆的一碗水，在这里共用一条河。</p>
     </div>
   </article>
   <footer class="rail">
-    <div class="group"><a href="research/创作札记.md">创作札记</a><a href="research/十八层考据.md">十八层考据</a><a href="art/">原画</a><a href="UHD/">4K 静帧</a><a href="audio/score.wav">女声吟唱《渡声》</a><a href="audio/CREDITS.md">人声署名</a><a href="src/">渲染源码</a></div>
-    <div class="group"><a download href="output/DIFU_HD.mp4">下载高清</a><a download href="output/DIFU_4K.mp4">下载 4K</a></div>
+    <div class="group"><a href="research/创作札记.md">创作札记</a><a href="research/十八层考据.md">十八层考据</a><a href="art/">原画</a><a href="UHD/">原版 4K 静帧</a><a href="audio/score.wav">原版女声吟唱《渡声》</a><a href="audio/CREDITS.md">人声署名</a><a href="src/">渲染源码</a></div>
+    <div class="group"><span id="downloadEdition"></span><a id="downloadHD" download>下载高清</a><a id="download4K" download>下载 4K</a></div>
   </footer>
 </main>
 <dialog id="book" aria-labelledby="heading">
-  <div class="head rail"><div class="group"><h2 id="heading">逐镜图录</h2><span class="latin" id="folio"></span></div><button id="close" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div class="head rail"><div class="group"><h2 id="heading">逐镜图录 · 原版原画</h2><span class="latin" id="folio"></span></div><button id="close" aria-label="关闭图录" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
   <div class="book">
     <figure>
       <a class="image" id="large" target="_blank" rel="noopener" title="在新窗口查看原画"><img id="plate" alt=""></a>
@@ -212,7 +228,25 @@ const film=$("film"),book=$("book"),pad=n=>String(n).padStart(2,"0");
 const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
 const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
 const names="檐雨 鬼门 忘川 酆都 生死簿 朱笔 十王 照见 镜心 深井 拔舌 剪刀 铁树 孽镜 蒸笼 铜柱 刀山 冰山 油锅 牛坑 石压 舂臼 血池 枉死 磔刑 火山 石磨 刀锯 地藏 望乡 孟婆 六道 掌雨 片名".split(" ");
-const starts=[0,4.5,9,12,16.5,21,24,27,30,33,...Array.from({length:6},(_,i)=>36+i*1.5),...Array.from({length:12},(_,i)=>45+i*.75),54,60,64.5,69,75,79.5];
+// Only the master download roots change on Pages. Playback remains same-origin.
+const releaseBase="output/";
+const originalBase="output/";
+const firstTen=[0,4.5,9,12,16.5,21,24,27,30,33];
+const run=(start,count,step)=>Array.from({length:count},(_,i)=>start+i*step);
+const cuts={
+ incarnate:{
+  label:"鬼神入境版",seconds:108,prefix:"DIFU_Incarnate_",base:releaseBase,poster:"art/incarnate.jpg",
+  starts:[...firstTen,...run(36,8,3),...run(60,4,2.25),...run(69,6,1.5),78,84,88.5,93,99,103.5],
+  note:"鬼神入境版从第 36 秒开始走过十八层。山魈摇铃，白无常转镜，钟馗提灯。女声吟唱《渡声》在此多唱了八小节。"
+ },
+ original:{
+  label:"原版",seconds:84,prefix:"DIFU_",base:originalBase,poster:"art/04.png",
+  starts:[...firstTen,...run(36,6,1.5),...run(45,12,.75),54,60,64.5,69,75,79.5],
+  note:"原版用十八秒走过十八层。钟腹垂丝、镜中日落、巷口一盏白灯，留下鬼神来过的痕迹。"
+ }
+};
+let edition=new URLSearchParams(location.search).get("edition")==="original"?"original":"incarnate";
+let starts=cuts[edition].starts;
 const numerals="一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八".split(" ");
 const legend=i=>i>=10&&i<28?"第"+numerals[i-10]+"层 · "+names[i]:names[i];
 const chapters=[[0,"入境"],[3,"记名"],[6,"照见"],[10,"十八层"],[28,"渡人"],[31,"归还"]];
@@ -253,9 +287,10 @@ const notes=[
  "漆黑的水面，收起最后一缕光。"
 ];
 const chapterButtons=[],tiles=[];
+const registerURL=()=>"registry/index.html"+(edition==="original"?"?edition=original":"");
 const castURL=i=>{
  const list=shotPeople(i);
- return "registry/index.html"+(!list.length?"":list.length===1?"#"+list[0].id:"#"+shotGroup(i));
+ return registerURL()+(!list.length?"":list.length===1?"#"+list[0].id:"#"+shotGroup(i));
 };
 for(const n of [23,4,8,18,10,7,52]){
  const img=new Image();img.loading="lazy";img.alt="";
@@ -265,7 +300,7 @@ let at=0,active=-1,selected=0,resume=false,queued=null,mode="HD",generation=0;
 function locate(seconds){let i=0;while(i+1<starts.length&&starts[i+1]<=seconds+.0001)i++;return i}
 function display(t){
  at=locate(t);
- $("elapsed").textContent=clock(t)+" / 01:24";
+ $("elapsed").textContent=clock(t)+" / "+clock(cuts[edition].seconds);
  if(at===active)return;
  active=at;
  $("current").textContent=pad(at+1)+" / 34";
@@ -281,7 +316,8 @@ function display(t){
 }
 function alertFilm(msg){$("notice").textContent=msg;$("notice").hidden=!msg}
 function playbackError(){
- alertFilm(location.protocol==="file:"?"未能打开影片。请检查 output 文件夹内的成片，或切换清晰度。":"影片暂时无法加载。请检查网络，点击右上角的 1080p 重试。");
+ const cut=cuts[edition];
+ alertFilm(location.protocol==="file:"?"未能打开"+cut.label+"。请检查 output/"+cut.prefix+mode+".mp4 或切换清晰度。":cut.label+"暂时无法加载。请检查网络，选择 1080p 重试或切换版本。");
  $("start").hidden=false;
 }
 function play(){
@@ -299,19 +335,52 @@ function jump(i,playNow=true){
  display(t);if(playNow)play();
 }
 const quality=[...document.querySelectorAll("[data-mode]")];
-quality.forEach(b=>b.onclick=()=>{
- const next=b.dataset.mode;
- if(next===mode&&!film.error)return;
- const running=!film.paused&&!film.ended;
- queued=film.ended?0:queued??film.currentTime;
- mode=next;generation++;alertFilm("");
+const versions=[...document.querySelectorAll("[data-edition]")];
+function selectSource(nextEdition,nextMode,initial=false){
+ if(!initial&&nextEdition===edition&&nextMode===mode&&!film.error)return;
+ const running=!initial&&!film.paused&&!film.ended;
+ let t=initial||film.ended?0:queued??film.currentTime;
+ const cut=cuts[nextEdition];
+ if(edition!==nextEdition){
+  // The middle 18 shots differ in length. Match shot and fractional position.
+  const i=locate(t);
+  const span=(starts[i+1]??cuts[edition].seconds)-starts[i];
+  const fraction=Math.max(0,Math.min(1,(t-starts[i])/span));
+  t=cut.starts[i]+fraction*((cut.starts[i+1]??cut.seconds)-cut.starts[i]);
+  const url=new URL(location.href);
+  if(nextEdition==="original")url.searchParams.set("edition","original");
+  else url.searchParams.delete("edition");
+  // Some browsers treat adjacent file: URLs as opaque origins.
+  try{history.replaceState(history.state,"",url.href)}catch(e){if(location.protocol!=="file:")throw e}
+ }
+ edition=nextEdition;mode=nextMode;starts=cut.starts;
+ queued=t;generation++;active=-1;alertFilm("");
  quality.forEach(q=>q.setAttribute("aria-pressed",String(q.dataset.mode===mode)));
- film.src="output/DIFU_"+mode+".mp4";
+ versions.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.edition===edition)));
+ chapterButtons.forEach((b,j)=>b.querySelector("time").textContent=clock(starts[chapters[j][0]]));
+ document.querySelector(".castBand").href=registerURL();
+ $("specs").textContent=clock(cut.seconds).replace(":","′")+"″　/　24 FPS　/　STEREO";
+ $("editionNote").textContent=cut.note;
+ $("downloadEdition").textContent=cut.label;
+ for(const tag of ["HD","4K"]){
+  const link=$("download"+tag);
+  link.href=cut.base+cut.prefix+tag+".mp4";
+  link.setAttribute("aria-label","下载"+cut.label+" "+(tag==="HD"?"1080p":tag));
+ }
+ display(t);
+ document.title="地府·十八层 · "+cut.label+"　/　DIFU";
+ film.setAttribute("aria-label","地府·十八层 "+cut.label);
+ film.poster=cut.poster;
+ $("start").hidden=running;
+ film.src="output/"+cut.prefix+mode+".mp4";
  film.load();if(running)play();
-});
+}
+quality.forEach(b=>b.onclick=()=>selectSource(edition,b.dataset.mode));
+versions.forEach(b=>b.onclick=()=>selectSource(b.dataset.edition,mode));
 film.onloadedmetadata=()=>{
  if(queued!==null){
-  film.currentTime=Math.min(queued,film.duration);queued=null;
+  if(queued>0)film.currentTime=Math.min(queued,film.duration);
+  queued=null;
  }
  display(film.currentTime);
 };
@@ -385,7 +454,7 @@ function openDepth(){
  film.pause();jump(person.shot,false);
  $("start").hidden=false;
 }
-display(0);openDepth();
+selectSource(edition,mode,true);openDepth();
 window.addEventListener("hashchange",openDepth);
 </script>
 </body>

@@ -1,5 +1,7 @@
 "use strict";
 const el = id => document.getElementById(id);
+const filmURL="../index.html"+(new URLSearchParams(location.search).get("edition")==="original"?"?edition=original":"");
+document.querySelectorAll('a[href="../index.html"]').forEach(link=>link.href=filmURL);
 const light = el("lightbox"), all = el("all"), strip = el("strip"), mount = el("enlarge");
 const file = document.querySelector(".file");
 const small = matchMedia("(max-width:800px)");
@@ -73,7 +75,7 @@ function show(i,writeHash=true) {
     b.onclick=()=>openAll("h"+r.hall);
     el("peers").append(b);
   }
-  el("watch").href="../index.html#depth-"+r.id;
+  el("watch").href=filmURL+"#depth-"+r.id;
   el("watch").title="定位到正片第 "+(r.shot+1)+" 镜";
   el("watchLabel").textContent=r.floor?"回看此层":r.shot===6?"回看十王":"回看此镜";
   saveLink(el("download"),r);

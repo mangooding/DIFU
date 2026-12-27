@@ -9,6 +9,7 @@ on:
       - 'index.html'
       - 'registry/**'
       - 'art/*.png'
+      - 'art/incarnate.jpg'
       - 'audio/score.wav'
   workflow_dispatch:
 
@@ -20,27 +21,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  streams:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v1.0.0, v2.0.0]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        id: media
+        with:
+          path: streamed
+          key: streams-${{ matrix.tag }}-${{ hashFiles('web/streams.sh', 'web/*.sha256') }}
+      - name: Build both resolutions for this edition
+        if: steps.media.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ matrix.tag }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir output -p '*.mp4'
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          bash web/streams.sh "$TAG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: films-${{ matrix.tag }}
+          path: streamed/*.mp4
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
   build:
+    needs: streams
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Fetch the released films and stills
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: films-*
+          path: streamed
+          merge-multiple: true
+      - name: Fetch the original gallery
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --dir output \
-            -p DIFU_HD.mp4 -p DIFU_4K.mp4 -p DIFU_UHD.zip
-          (cd output && sha256sum --check ../web/v1.0.0.sha256)
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --dir output -p DIFU_UHD.zip
+          (cd output && sha256sum --check --ignore-missing ../web/v1.0.0.sha256)
       - name: Install FFmpeg if needed
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -qq update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Prepare progressive MP4 playback
+      - name: Assemble the two-edition cinema
         run: bash web/build.sh
       - uses: actions/upload-pages-artifact@v4
         with:
