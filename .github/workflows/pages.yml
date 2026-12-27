@@ -9,8 +9,7 @@ on:
       - 'index.html'
       - 'registry/**'
       - 'art/*.png'
-      - 'art/incarnate.jpg'
-      - 'art/extended.jpg'
+      - 'art/*.jpg'
       - 'audio/score.wav'
   workflow_dispatch:
 
@@ -28,28 +27,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tag: [v1.0.0, v2.0.0, v3.0.0]
+        tag: [v1.0.0, v2.0.0, v3.0.0, v4.0.0]
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/cache@v4
         id: media
-        # The only encoder change for v3 was a new case arm. Reuse the two
-        # published pairs only while their checksums and recipe still match.
-        env:
-          extended_recipe: c3d6ab760223bcd008f8f3684e743bb4b08047a496aeb857615864edfb3b21d7
-          previous_recipe: 5d9e27aa6a259ec54c99b85d30cc0c61a7e3f7ba7e7e30dde16e049d46ec0c10
         with:
           path: streamed
-          key: streams-${{ matrix.tag }}-${{ matrix.tag != 'v3.0.0' && hashFiles('web/streams.sh', 'web/v1.0.0.sha256', 'web/v2.0.0.sha256') == env.extended_recipe && env.previous_recipe || hashFiles('web/streams.sh', format('web/{0}.sha256', matrix.tag)) }}
-      - name: Build both resolutions for this edition
+          key: streams-${{ matrix.tag }}-${{ hashFiles('web/streams.sh', format('web/{0}.sha256', matrix.tag)) }}
+          # Only the upgrade from the deployed v3 commit may reuse its 4K
+          # streams. Every later change to the inputs requires an exact hit.
+          restore-keys: ${{ github.event.before == 'f497b0f5e941ab7ad41d8a2f2dab6029a5f33023' && matrix.tag != 'v4.0.0' && format('streams-{0}-', matrix.tag) || '' }}
+      - name: Build and check the two resolutions for this edition
         if: steps.media.outputs.cache-hit != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ matrix.tag }}
         run: |
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir output -p '*.mp4'
+          files='*.mp4'
+          if compgen -G 'streamed/*_4K.mp4' >/dev/null; then
+            files='*_HD.mp4'
+            export KEEP_4K=1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir output -p "$files"
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -qq update
             sudo apt-get install -y --no-install-recommends ffmpeg
@@ -88,7 +90,7 @@ jobs:
             sudo apt-get -qq update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Assemble the three-edition cinema
+      - name: Assemble the four-edition cinema
         run: bash web/build.sh
       - uses: actions/upload-pages-artifact@v4
         with:

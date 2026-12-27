@@ -15,7 +15,7 @@ for n,count in enumerate(LENGTHS):
 assert a==1872
 REELS={'opening':timeline[:10],'court':layers,'return':timeline[28:]}
 class Writer:
-    def __init__(self,path,width):
+    def __init__(self,path,width,ceiling=None):
         self.size=width,width*9//16
         self.path=path
         self.temp=path.with_suffix('.rendering.mp4')
@@ -23,11 +23,15 @@ class Writer:
         v=self.stream.add_stream('libx264',rate=FPS)
         v.codec_context.width,v.codec_context.height=self.size
         v.codec_context.pix_fmt='yuv420p'
-        v.codec_context.thread_count=6
+        v.codec_context.thread_count=3 if ceiling else 6
         v.codec_context.colorspace=v.codec_context.color_primaries=v.codec_context.color_trc=1
         v.codec_context.color_range=1
         v.codec_context.options={'crf':'16' if width==3840 else '17','preset':'veryfast',
             'x264-params':'keyint=48:min-keyint=1:scenecut=30:aq-mode=3:aq-strength=0.82'}
+        if ceiling:
+            opts=v.codec_context.options
+            opts['x264-params']+=f':vbv-maxrate={ceiling}:vbv-bufsize={ceiling}:sync-lookahead=0'
+            v.codec_context.options=opts
         self.video=v
         self.length=0
     def push(self,data):

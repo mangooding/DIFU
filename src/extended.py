@@ -1,5 +1,6 @@
 """DIFU: Extended. Independent take negatives, a frame-accurate edit and two deliverables."""
-import argparse, time, subprocess, json, hashlib
+import argparse, time, subprocess, json, hashlib, os, shutil, gc
+from pathlib import Path
 from render import av, Image, OUT, WORK, CREDIT, ROOT, timeline, np
 from incarnate import Writer, CACHE as V2, record
 from ritual import Ritual
@@ -10,6 +11,16 @@ WORKDIR.mkdir(exist_ok=True)
 UHD=OUT/'DIFU_Extended_4K.mp4'
 HD=OUT/'DIFU_Extended_HD.mp4'
 SCORE=WORKDIR/'score.wav'
+BRONZE=False
+def use_bronze():
+    # Both 174-second editions share the negative cut and exact vocal master.
+    global BRONZE,WORKDIR,UHD,HD
+    BRONZE=True
+    WORKDIR=Path(os.environ.get('DIFU_CACHE',WORK/'bronze')).resolve()
+    WORKDIR.mkdir(parents=True,exist_ok=True)
+    if not SCORE.exists():raise FileNotFoundError('Run python src/extended_score.py first')
+    UHD=OUT/'DIFU_Bronze_4K.mp4'
+    HD=OUT/'DIFU_Bronze_HD.mp4'
 ALL=range(1,19)
 SECS=174
 COUNT=SECS*24
@@ -20,7 +31,10 @@ def shot(n):
 
 def run(ids,check,replace):
     start=time.monotonic()
-    stage=Ritual(640 if check else 3840)
+    if BRONZE:
+        from cinema4 import Studio
+        stage=Studio(640 if check else 3840)
+    else:stage=Ritual(640 if check else 3840)
     positions=[11,43,72,90,131]
     if check:
         grid=Image.new('RGB',(5*352,6*198))
@@ -30,7 +44,7 @@ def run(ids,check,replace):
             print('reuse',dest.name,flush=True)
             continue
         stage.load(n+10)
-        if not check: enc=Writer(dest,3840)
+        if not check: enc=Writer(dest,3840,94000 if BRONZE else None)
         for j in positions if check else range(FRAMES):
             pixels=stage.frame(n+10,864+(n-1)*FRAMES,FRAMES,j)
             if check:
@@ -39,9 +53,12 @@ def run(ids,check,replace):
                 grid.save(WORKDIR/f'test{(n-1)//6}.jpg',quality=93)
             else:
                 enc.push(pixels)
-                if n==4 and j==72:
-                    Image.frombytes('RGBA',stage.size,pixels).convert('RGB').resize((1920,1080),Image.Resampling.LANCZOS).save(ROOT/'art/extended.jpg',quality=94,subsampling=0)
-        if not check:enc.close()
+                if (n,j)==((14,75) if BRONZE else (4,72)):
+                    Image.frombytes('RGBA',stage.size,pixels).convert('RGB').resize((1920,1080),Image.Resampling.LANCZOS).save(ROOT/('art/bronze.jpg' if BRONZE else 'art/extended.jpg'),quality=94,subsampling=0)
+        if not check:
+            enc.close()
+            del enc, pixels
+            gc.collect()
         print(f'{n:02} {NAMES[n-1]} {time.monotonic()-start:.1f}s',flush=True)
     if not check and ids==list(ALL): join(replace)
 
@@ -109,7 +126,11 @@ def join(replace):
         with av.open(str(p)) as clip:
             v=clip.streams.video[0]
             assert (v.frames,v.codec_context.width,v.codec_context.height,v.average_rate)==(frames,3840,2160,24)
-        data.append("file '../"+p.parent.name+"/"+p.name+"'")
+        if p.parent==WORKDIR:data.append("file '"+p.name+"'")
+        elif p.parent.parent==WORKDIR.parent:data.append("file '../"+p.parent.name+"/"+p.name+"'")
+        else:
+            shutil.copyfile(p,WORKDIR/p.name)
+            data.append("file '"+p.name+"'")
     with av.open(str(SCORE)) as clip:
         a=clip.streams.audio[0]
         assert (a.duration*a.time_base,a.codec_context.sample_rate,a.codec_context.channels)==(SECS,48000,2)
@@ -118,7 +139,7 @@ def join(replace):
     temp=UHD.with_suffix('.mux.mp4')
     ffmpeg('-f','concat','-safe',0,'-i',edit,'-i',SCORE,'-f','ffmetadata','-i',mark(),'-map_chapters',2,
         '-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-ar',48000,
-        '-metadata','title=地府·十八层  /  DIFU · EXTENDED','-metadata','comment='+CREDIT,'-movflags','+faststart',temp)
+        '-metadata','title=地府·十八层  /  DIFU · '+('BRONZE' if BRONZE else 'EXTENDED'),'-metadata','comment='+CREDIT,'-movflags','+faststart',temp)
     inspect(temp,3840)
     temp.replace(UHD)
 
@@ -138,14 +159,16 @@ def verify():
         inspect(dest,width,width==3840)
         with dest.open('rb') as f:
             lines.append(hashlib.file_digest(f,'sha256').hexdigest()+'  '+dest.name)
-    (ROOT/'web/v3.0.0.sha256').write_text('\n'.join(lines)+'\n',encoding='ascii',newline='\n')
+    (ROOT/('web/v4.0.0.sha256' if BRONZE else 'web/v3.0.0.sha256')).write_text('\n'.join(lines)+'\n',encoding='ascii',newline='\n')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('steps',nargs='+',choices=['proof','render','mux','hd','verify'])
     p.add_argument('--layers',type=int,nargs='+',choices=ALL)
     p.add_argument('--replace',action='store_true')
+    p.add_argument('--bronze',action='store_true')
     args=p.parse_args()
+    if args.bronze:use_bronze()
     for step in args.steps:
         if step in ('proof','render'):run(args.layers or list(ALL),step=='proof',args.replace)
         elif step=='mux':join(args.replace)
