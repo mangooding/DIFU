@@ -4,6 +4,7 @@ set -euo pipefail
 case "$1" in
   v1.0.0) edition=DIFU; frames=2016 ;;
   v2.0.0) edition=DIFU_Incarnate; frames=2592 ;;
+  v3.0.0) edition=DIFU_Extended; frames=4176 ;;
   *) echo "Unknown release $1" >&2; exit 1 ;;
 esac
 mkdir -p streamed

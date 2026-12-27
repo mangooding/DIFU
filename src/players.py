@@ -32,6 +32,7 @@ def titles(n,x):
     Image.alpha_composite(shade,label).save(path,compress_level=2)
     return path
 class Cast(Stage):
+    rig_type=Rig
     def __init__(self,width):
         super().__init__(width)
         c=self.ctx
@@ -61,7 +62,7 @@ class Cast(Stage):
         self.actor.build_mipmaps()
         self.actor.filter=(gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR)
         self.actor.use(4)
-        self.rig=Rig(n,self.gx,self.gy)
+        self.rig=self.rig_type(n,self.gx,self.gy)
         self.prev=None
         xpos=280 if self.rig.side==-1 or n==10 else 3560
         self.mask=self.texture(titles(n,xpos),True)
@@ -84,24 +85,28 @@ class Cast(Stage):
         x,y,z,r=pose(k,a*.70)
         x-=side*.145*(1.-1./z) if n not in (1,10,18) else 0
         if n==10:x,y,z,r=.50,.5,1.035+.16*u,0.
-        if n==12:y+=.012*impact*math.sin(65*t)
+        buf,anchor,face=self.rig.sample(u,t)
+        if hasattr(self,'direct'):
+            x,y,z,r=self.direct(n,t,u,anchor,face,x,y,z,r)
+        elif n==12:y+=.012*impact*math.sin(65*t)
         self.cam['cam'].value=(x,y,z,r*.7)
         self.cam['clock'].value=(u,t,s,1.)
         self.image.render(gl.TRIANGLES,vertices=3)
         # Skin the relief and reproject both its surface and its effect sockets.
-        buf,anchor,face=self.rig.sample(u,t)
         last=self.prev
         if not last or last[0]+1!=j:
             last=(j-1,buf[:,2:4])
         self.vertices.write(np.concatenate((buf,last[1]),axis=1).tobytes())
         self.prev=(j,buf[:,2:4].copy())
         self.sk['track'].value=anchor
-        self.sk['cue'].value=(t,u,float(self.size[0]),smooth((u-.55)/.45)**2 if n==18 else 0.)
+        self.sk['cue'].value=(t,u,float(self.size[0]),(smooth((t-5.)/.96)**2 if length==144 else smooth((u-.55)/.45)**2) if n==18 else 0.)
         c.enable(gl.BLEND)
         c.blend_func=gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA
         self.body.render(gl.TRIANGLES)
         c.disable(gl.BLEND)
-        if n!=18 or u<.96:self.relics.draw(n,t,u,anchor,face,side)
+        if hasattr(self,'enact'):
+            self.enact(n,t,u,anchor,face,side)
+        elif n!=18 or u<.96:self.relics.draw(n,t,u,anchor,face,side)
         c.enable(gl.BLEND)
         self.air['track'].value=anchor
         self.air['params'].value=(t,u,float(n),(.82 if n in (4,6,9,13,14,16) else .14))

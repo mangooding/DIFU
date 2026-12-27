@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="地府·十八层，跟随一滴雨穿过鬼门、酆都和十八层。鬼神入境版 108 秒，原版 84 秒，均可逐镜观看。">
+<meta name="description" content="地府·十八层，跟随一滴雨穿过鬼门、酆都和十八层。鬼神加长版 174 秒、鬼神入境版 108 秒、原版 84 秒，均可逐镜观看。">
 <title>地府·十八层　DIFU / THE EIGHTEEN DEPTHS</title>
 <style>
 *{box-sizing:border-box}
@@ -95,9 +95,9 @@ figcaption{padding:16px 0 0}
 .grid button:is([aria-current],:hover){color:var(--gold);background:#d1b38212}
 .grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
 .grid h3:first-child{border:0;margin:0;padding-top:2px}
-@media(max-width:1420px){.brand .latin{display:none}}
+@media(max-width:1500px){.brand .latin{display:none}}
 @media(max-width:1100px){#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
-@media(max-width:1080px){
+@media(max-width:1270px){
  header.rail{flex-wrap:wrap;padding:13px 0;row-gap:12px}
  .editions{order:3;width:100%}.editions button{flex:1;min-height:38px;padding:0 6px}
  video{max-height:max(285px,calc(100svh - 263px))}
@@ -155,7 +155,12 @@ figcaption{padding:16px 0 0}
  #residentLink{font-size:15px}
 }
 @media(max-width:408px){.bar #current{display:none}}
-@media(max-width:380px){.editions button{font-size:14px;gap:5px;letter-spacing:0}}
+@media(max-width:480px){
+ .editions button{flex-direction:column;gap:2px;min-height:46px;letter-spacing:.04em}
+ .editions time{line-height:1.2}
+ video{max-height:max(285px,calc(100svh - 271px))}
+}
+@media(max-width:380px){.editions button{font-size:14px;letter-spacing:0;padding-inline:2px}}
 </style>
 </head>
 <body>
@@ -166,7 +171,8 @@ figcaption{padding:16px 0 0}
       <h1>地府·十八层</h1><span class="latin" lang="en">DIFU　/　THE EIGHTEEN DEPTHS</span>
     </div>
     <div class="editions" role="group" aria-label="选择影片版本">
-      <button data-edition="incarnate" aria-controls="film" aria-pressed="true">鬼神入境版 <time datetime="PT108S">01:48</time></button>
+      <button data-edition="extended" aria-controls="film" aria-pressed="true">鬼神加长版 <time datetime="PT174S">02:54</time></button>
+      <button data-edition="incarnate" aria-controls="film" aria-pressed="false">鬼神入境版 <time datetime="PT108S">01:48</time></button>
       <button data-edition="original" aria-controls="film" aria-pressed="false">原版 <time datetime="PT84S">01:24</time></button>
     </div>
     <div class="controls">
@@ -184,14 +190,14 @@ figcaption{padding:16px 0 0}
     </nav>
   </header>
   <div class="cinema">
-    <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 鬼神入境版"></video>
+    <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 鬼神加长版"></video>
     <button id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
   </div>
   <p id="notice" role="alert" hidden></p>
   <div class="rail bar">
     <div class="info"><span class="tick"></span><button id="now" class="link" aria-haspopup="dialog" title="查看当前镜头原画"><span class="latin" id="current"></span><span id="name"></span><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></button></div>
     <a id="castNow" href="registry/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM9 5v4M8 18h8"/><circle cx="13" cy="10" r="2.5"/></svg><span id="castName">鬼神驻籍录</span> ↗</a>
-    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 01:48</time></div>
+    <div class="group"><span class="small keys">空格 播放或暂停　 ·　 ← → 逐镜　 ·　 F 全屏</span><time id="elapsed">00:00 / 02:54</time></div>
   </div>
   <nav aria-label="分章放映" id="chapters"></nav>
   <a class="castBand" href="registry/index.html" aria-label="打开鬼神驻籍录，查阅十殿与十八层的七十二张鬼神卡">
@@ -199,11 +205,11 @@ figcaption{padding:16px 0 0}
     <span class="portraits" id="portraits" aria-hidden="true"></span>
   </a>
   <article>
-    <div><h2>一滴雨落下，要多久？</h2><span class="latin" id="specs">01′48″　/　24 FPS　/　STEREO</span></div>
+    <div><h2>一滴雨落下，要多久？</h2><span class="latin" id="specs">02′54″　/　24 FPS　/　STEREO</span></div>
     <div class="note">
       <p>人间的雨还悬在瓦当下。酆都已开了一次城门，一卷生死簿已落了朱。等那滴雨落进掌心，有人走完了十八层。</p>
       <p id="editionNote"></p>
-      <p>《真诰》写罗酆山上与洞中各有六宫，内外同名。片中把两座城悬在彼此的天空。《佛说十八泥犁经》以百年取走一粒芥子计时。镜头越往下走，时间越短，一瞬间便掠过一座人世。</p>
+      <p>《真诰》写罗酆山上与洞中各有六宫，内外同名。片中把两座城悬在彼此的天空。《佛说十八泥犁经》以百年取走一粒芥子计时。井下一粒芥子，便是一座人世。</p>
       <p>十八层依民间流传的次序展开。十王的厅堂、地藏的愿与孟婆的一碗水，在这里共用一条河。</p>
     </div>
   </article>
@@ -242,11 +248,17 @@ const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
 const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
 const names="檐雨 鬼门 忘川 酆都 生死簿 朱笔 十王 照见 镜心 深井 拔舌 剪刀 铁树 孽镜 蒸笼 铜柱 刀山 冰山 油锅 牛坑 石压 舂臼 血池 枉死 磔刑 火山 石磨 刀锯 地藏 望乡 孟婆 六道 掌雨 片名".split(" ");
 // Only the master download roots change on Pages. Playback remains same-origin.
+const extendedBase="output/";
 const releaseBase="output/";
 const originalBase="output/";
 const firstTen=[0,4.5,9,12,16.5,21,24,27,30,33];
 const run=(start,count,step)=>Array.from({length:count},(_,i)=>start+i*step);
 const cuts={
+ extended:{
+  label:"鬼神加长版",seconds:174,prefix:"DIFU_Extended_",base:extendedBase,poster:"art/extended.jpg",
+  starts:[...firstTen,...run(36,18,6),144,150,154.5,159,165,169.5],
+  note:"女声吟起《渡声》，井下的时辰慢了下来。十八位鬼神各有六秒。看他们如何执掌这一层，再看这座城如何应答。"
+ },
  incarnate:{
   label:"鬼神入境版",seconds:108,prefix:"DIFU_Incarnate_",base:releaseBase,poster:"art/incarnate.jpg",
   starts:[...firstTen,...run(36,8,3),...run(60,4,2.25),...run(69,6,1.5),78,84,88.5,93,99,103.5],
@@ -258,7 +270,8 @@ const cuts={
   note:"原版用十八秒走过十八层。钟腹垂丝、镜中日落、巷口一盏白灯，留下鬼神来过的痕迹。"
  }
 };
-let edition=new URLSearchParams(location.search).get("edition")==="original"?"original":"incarnate";
+const requestedEdition=new URLSearchParams(location.search).get("edition");
+let edition=Object.hasOwn(cuts,requestedEdition)?requestedEdition:"extended";
 let starts=cuts[edition].starts;
 const numerals="一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八".split(" ");
 const legend=i=>i>=10&&i<28?"第"+numerals[i-10]+"层 · "+names[i]:names[i];
@@ -300,7 +313,7 @@ const notes=[
  "漆黑的水面，收起最后一缕光。"
 ];
 const chapterButtons=[],tiles=[];
-const registerURL=()=>"registry/index.html"+(edition==="original"?"?edition=original":"");
+const registerURL=()=>"registry/index.html"+(edition==="extended"?"":"?edition="+edition);
 const castURL=i=>{
  const list=shotPeople(i);
  return registerURL()+(!list.length?"":list.length===1?"#"+list[0].id:"#"+shotGroup(i));
@@ -361,8 +374,8 @@ function selectSource(nextEdition,nextMode,initial=false){
   const fraction=Math.max(0,Math.min(1,(t-starts[i])/span));
   t=cut.starts[i]+fraction*((cut.starts[i+1]??cut.seconds)-cut.starts[i]);
   const url=new URL(location.href);
-  if(nextEdition==="original")url.searchParams.set("edition","original");
-  else url.searchParams.delete("edition");
+  if(nextEdition==="extended")url.searchParams.delete("edition");
+  else url.searchParams.set("edition",nextEdition);
   // Some browsers treat adjacent file: URLs as opaque origins.
   try{history.replaceState(history.state,"",url.href)}catch(e){if(location.protocol!=="file:")throw e}
  }

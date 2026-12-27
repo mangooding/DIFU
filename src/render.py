@@ -29,13 +29,14 @@ def smooth(x):
     x=clip(x)
     return x*x*(3.-2.*x)
 class Stage:
+    camera_file='camera.frag'
     def __init__(self,width):
         self.size=size=(width,width*9//16)
         self.ctx=c=gl.create_standalone_context(require=330)
         print('OpenGL',c.info['GL_RENDERER'],size,flush=True)
         self.screen=c.simple_framebuffer(size,components=4)
         self.screen.use()
-        self.cam=c.program(vertex_shader=VTX,fragment_shader=(SRC/'camera.frag').read_text('utf8'))
+        self.cam=c.program(vertex_shader=VTX,fragment_shader=(SRC/self.camera_file).read_text('utf8'))
         self.image=c.vertex_array(self.cam,[])
         self.title=c.program(vertex_shader=VTX,fragment_shader=(SRC/'letters.frag').read_text('utf8'))
         self.typo=c.vertex_array(self.title,[])

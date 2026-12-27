@@ -174,6 +174,12 @@ class Rig:
             stroke=ramp(.09,.73,u)
             dx,dy,rot=62*(stroke-.5),39*(stroke-.5),-.40*(stroke-.5)
             tip=-.09*rise;nod=-.18*rise
+        return self.project(u,t,dx,dy,rot,twist,nod,turn,tip,act,rise,breath,
+                            slam if n==12 else 0.,ramp(.39,.55,u)-.27*ramp(.55,.76,u))
+    def project(self,u,t,dx,dy,rot,twist,nod,turn,tip,act,rise,breath,slam,hinge):
+        n=self.n;sg=self.side
+        x,y=self.X,self.Y
+        nx,ny=self.neck
         # Rotate local rigid volumes around their bone sockets before skinning.
         z=self.relief
         hx,hz=axis(x-nx,z-37.,turn)
@@ -190,7 +196,6 @@ class Rig:
         bz+=(az+64-z+rise*16)*self.tool
         # Rigid scissor leaves close about their brass pin, with a tiny rebound.
         if n==2:
-            hinge=ramp(.39,.55,u)-.27*ramp(.55,.76,u)
             angle=-.193*hinge*np.tanh((x-279.)*.32)*(1.-S(147,165,y))*S(217,248,x)
             cx=x-279;cy=y-160
             bx+=cx*(np.cos(angle)-1)-cy*np.sin(angle)
@@ -215,6 +220,8 @@ class Rig:
         sway=.036*sin(n+u*3)-.056*sg*(u-.5)
         if n==12:sway+=.088*(.5-slam)
         if n==14:by+=4*cos(t*7)
+        if hasattr(self,'articulate'):
+            bx,by,bz=self.articulate(t,bx,by,bz)
         bx,by=axis(bx-158,by-367,sway)
         bx,bz=axis(bx,bz-21,sg*(.092-.203*u))
         # True perspective in a 3D pinhole camera. Canvas-to-camera distance

@@ -1,20 +1,20 @@
 # 地府·十八层　DIFU / THE EIGHTEEN DEPTHS
 
-**[▶ 鬼神入境版 · 01:48](https://mangooding.github.io/DIFU/)**　·　[原版 · 01:24](https://mangooding.github.io/DIFU/?edition=original)　·　[鬼神驻籍录](https://mangooding.github.io/DIFU/registry/)
+**[▶ 鬼神加长版 · 02:54](https://mangooding.github.io/DIFU/)**　·　[鬼神入境版 · 01:48](https://mangooding.github.io/DIFU/?edition=incarnate)　·　[原版 · 01:24](https://mangooding.github.io/DIFU/?edition=original)　·　[鬼神驻籍录](https://mangooding.github.io/DIFU/registry/)
 
 **1080p / 4K　·　24 帧/秒　·　SDR BT.709　·　48 kHz 立体声**
 
 > 人间的一滴雨还悬在瓦当下，酆都已开了一次城门。
 
-[鬼神入境版 1080p](https://github.com/mangooding/DIFU/releases/download/v2.0.0/DIFU_Incarnate_HD.mp4) · [鬼神入境版 4K](https://github.com/mangooding/DIFU/releases/download/v2.0.0/DIFU_Incarnate_4K.mp4) · [原版下载](https://github.com/mangooding/DIFU/releases/tag/v1.0.0) · [配乐与人声署名](audio/CREDITS.md) · [十八层考据](research/十八层考据.md)
+[加长版 4K](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_4K.mp4) · [加长版 1080p](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_HD.mp4) · [历次发行](https://github.com/mangooding/DIFU/releases) · [配乐与人声署名](audio/CREDITS.md) · [十八层考据](research/十八层考据.md)
 
-[![第十四层，钟馗提灯守候枉死城](art/incarnate.jpg)](https://mangooding.github.io/DIFU/)
+[![第四层，白无常引日入镜](art/extended.jpg)](https://mangooding.github.io/DIFU/#depth-04)
 
 跟随一滴雨穿过鬼门、酆都和十八层，回到人间的掌心。影片取材于中国幽冥文化。34 张独立生成的静帧构成了这座地下城市，Python 与 GLSL 负责运镜、透视、光影、飞纸、粒子和转场。全片没有使用视频生成模型。《渡声》由三位女歌者的元音采样编成。
 
-鬼神入境版从第 36 秒到第 78 秒依次呈现十八位鬼神。钟声牵出赤线，长街亮起白灯，判笔落下，群山沿账页中缝分开。新增的八小节延续《渡声》的三位女声。新旧两版都保留 34 镜，分别为 2,592 帧和 2,016 帧。
+加长版从第 36 秒到第 144 秒逐层下降。每位驻层者有六秒、两小节。山魈两次摇铃，铁树上的红绸应声起伏。黑无常收紧锁链，冰壁沿裂隙分开。钟馗提灯，街巷从雨里亮起来。可查看[十八场动作与重建说明](cast/extended.md)。三版都保留 34 个章节。
 
-**DIFU / The Eighteen Depths** opens with [Incarnate (108 s)](https://mangooding.github.io/DIFU/). Choose the [original cut (84 s)](https://mangooding.github.io/DIFU/?edition=original) to see the same journey before the eighteen spirits appeared. Both cuts support 1080p and 4K. The player keeps your place in the current shot when you change editions.
+**DIFU / The Eighteen Depths** opens with the [extended cut (174 s)](https://mangooding.github.io/DIFU/). Each spirit has six seconds to change the world around them. Switch to [Incarnate (108 s)](https://mangooding.github.io/DIFU/?edition=incarnate) or the [original cut (84 s)](https://mangooding.github.io/DIFU/?edition=original) at the same point in the current shot. All three cuts support 1080p and 4K.
 
 ## 观看与图录
 
@@ -24,12 +24,13 @@
 
 角色取意于民间传说，驻层、职司、器物和故事均为本片虚构。前十八张卡对应第 11 至 28 镜的驻层者。人物册的回看链接会保留所选版本。
 
-[在线放映厅](https://mangooding.github.io/DIFU/)默认选择鬼神入境版 1080p。用顶部的“鬼神入境版 / 原版”切换，播放器会对齐同一镜头的相对进度。右上角可切换清晰度，点“逐镜图录”查看场景原画或选播。空格播放与暂停，左右键切镜，F 全屏。[GitHub Actions](.github/workflows/pages.yml) 生成网页视频，底部下载链接指向当前版本的发行文件。
+[在线放映厅](https://mangooding.github.io/DIFU/)默认选择鬼神加长版 1080p。用顶部的“鬼神加长版 / 鬼神入境版 / 原版”切换，播放器会对齐同一镜头的相对进度。右上角可切换清晰度，点“逐镜图录”查看场景原画或选播。空格播放与暂停，左右键切镜，F 全屏。[GitHub Actions](.github/workflows/pages.yml) 生成网页视频和无字 4K WebP 预览，底部下载链接指向当前版本的发行文件。
 
 离线观看时，从 [Releases](https://github.com/mangooding/DIFU/releases) 下载所需版本，放入 `output/`，再用浏览器打开 [index.html](index.html)。如需在图录里查看原版无字 4K 静帧，可将[静帧包](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_UHD.zip)解压至工程根目录，或运行 `python -B src/render.py stills` 在本地生成。
 
 | 文件 | 用途 |
 | --- | --- |
+| [DIFU_Extended_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_4K.mp4) · [DIFU_Extended_HD.mp4](https://github.com/mangooding/DIFU/releases/download/v3.0.0/DIFU_Extended_HD.mp4) | 鬼神加长版，174 秒，4,176 帧，[校验值](web/v3.0.0.sha256) |
 | [DIFU_Incarnate_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v2.0.0/DIFU_Incarnate_4K.mp4) · [DIFU_Incarnate_HD.mp4](https://github.com/mangooding/DIFU/releases/download/v2.0.0/DIFU_Incarnate_HD.mp4) | 鬼神入境版，108 秒，内嵌 34 个章节 |
 | [cast/](cast/) | 鬼神入境版透明人物、牛坑庭院、字版、渲染及配乐说明 |
 | [DIFU_4K.mp4](https://github.com/mangooding/DIFU/releases/download/v1.0.0/DIFU_4K.mp4) | 3840 × 2160 放映母版，H.264 / AAC |
@@ -43,7 +44,7 @@
 
 ## 从素材重建
 
-鬼神入境版见[角色动画与重建说明](cast/README.md)。两版共用依赖。下列命令用于重建原版。
+加长版见[十八场动作与重建说明](cast/extended.md)，鬼神入境版见[角色动画与重建说明](cast/README.md)。三版共用依赖。下列命令用于重建原版。
 
 仓库随附静帧、透明字版、女声采样和混音母带。渲染无需生成模型、API 密钥或联网。已在 Windows、Python 3.14.2、桌面 OpenGL 3.3 和 FFmpeg 9.0.1 上验证。请先将 FFmpeg 和 ffprobe 加入 PATH，预留 3 GB 以上磁盘空间，在仓库根目录执行以下命令。
 
