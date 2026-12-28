@@ -1,6 +1,6 @@
 # 幽明版　DIFU / NOCTURNE
 
-[放映厅](https://mangooding.github.io/DIFU/) · [进入第十三层](https://mangooding.github.io/DIFU/#depth-13) · [下载影片和十八层 GLB](https://github.com/mangooding/DIFU/releases/tag/v6.0.0)
+[放映厅](https://mangooding.github.io/DIFU/?edition=nocturne) · [进入第十三层](https://mangooding.github.io/DIFU/?edition=nocturne#depth-13) · [下载影片和十八层 GLB](https://github.com/mangooding/DIFU/releases/tag/v6.0.0)
 
 冰山之上，提灯人走过一座石拱桥。镜头跟住他的脚步，再落脚时，寒光已经换成油锅上方的火星。
 

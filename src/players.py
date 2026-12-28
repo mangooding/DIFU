@@ -76,7 +76,7 @@ class Cast(Stage):
         self.air['shade'].value=xpos/3840.
         self.air['lightColor'].value=key
         self.air['fogColor'].value=tuple(ch*.59 for ch in fill)
-    def frame(self,k,start,length,j,clean=False):
+    def paint_cast(self,k,start,length,j):
         n=k-10;u=j/(length-1);t=j/FPS;s=(start+j)/FPS
         c=self.ctx;side=self.rig.side
         impact=math.exp(-max(0,u-.545)*16)*smooth((u-.5)*19) if n==12 else 0
@@ -94,7 +94,7 @@ class Cast(Stage):
         self.image.render(gl.TRIANGLES,vertices=3)
         # Skin the relief and reproject both its surface and its effect sockets.
         last=self.prev
-        if not last or last[0]+1!=j:
+        if not last or not 0 < j-last[0] <= 1.000001:
             last=(j-1,buf[:,2:4])
         self.vertices.write(np.concatenate((buf,last[1]),axis=1).tobytes())
         self.prev=(j,buf[:,2:4].copy())
@@ -113,7 +113,10 @@ class Cast(Stage):
         self.mist.render(gl.TRIANGLES,vertices=3)
         c.disable(gl.BLEND)
         self.fx.paint(k,t,s,u,.61)
+    def frame(self,k,start,length,j,clean=False):
+        self.paint_cast(k,start,length,j)
         if not clean:
+            t=j/FPS;u=j/(length-1);c=self.ctx
             f=smooth((t+.026)/.18)*smooth((length/FPS-t)/.21)
             self.title['control'].value=(float(k),u,t,f)
             c.enable(gl.BLEND)
