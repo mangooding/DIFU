@@ -6,7 +6,7 @@ from random import Random
 W='world'
 ICE=(4,7,8,13,15)
 LAVA=(6,9,10,16)
-def ground(m,n):
+def ground(m,n,ribbon=True):
     origin=anchor(n+1) if n<18 else np.zeros(3)
     a=np.linspace(0,2*pi,193)[None,:]
     r=np.geomspace(1.65 if n!=18 else .001,31,88)[:,None]
@@ -23,7 +23,7 @@ def ground(m,n):
     m.grid(W,np.stack((x,y,z),-1),c,mat)
     if n>1:well(m,n,18)
     if n<18:well(m,n+1,0)
-    if n==1:
+    if n==1 and ribbon:
         for i in range(34):m.rod('ribbon'+str(i),(0,0,0),(0,1,0),1.,'ed2718',.34,8)
 
 def bridge(m,n,rng):
@@ -105,8 +105,8 @@ def islands(m,n,rng):
                 pz=z+.023*np.cos(13*V)+(.006 if d<1 else 0)
                 if a==-.17:px=x+V*w*(.57+.38*np.cos(U*52))
                 m.grid(W,np.stack([px,py,pz],-1),c,-5)
-def build(m,n):
+def build(m,n,ribbon=True):
     rng=Random(879+n)
-    ground(m,n)
+    ground(m,n,ribbon)
     bridge(m,n,rng)
     islands(m,n,rng)

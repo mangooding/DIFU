@@ -1,7 +1,7 @@
 "use strict";
 const el = id => document.getElementById(id);
 const filmEdition=new URLSearchParams(location.search).get("edition");
-const filmURL="../index.html"+(["bronze","extended","incarnate","original"].includes(filmEdition)?"?edition="+filmEdition:"");
+const filmURL="../index.html"+(["world","bronze","extended","incarnate","original"].includes(filmEdition)?"?edition="+filmEdition:"");
 document.querySelectorAll('a[href="../index.html"]').forEach(link=>link.href=filmURL);
 const light = el("lightbox"), all = el("all"), strip = el("strip"), mount = el("enlarge");
 const file = document.querySelector(".file");

@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 # Build a self-contained pair of seekable streams from a release.
 set -euo pipefail
-# Web copies only, in kbit/s. All five pairs share the Pages quota.
-# Including two 320 kbit/s AAC tracks, 540 s at 9340 + 174 s at 12040
+# Web copies only, in kbit/s. All six pairs share the Pages quota.
+# Including two 320 kbit/s AAC tracks, 714 s at 7190 + 174 s at 11490
 # budgets ~892 MB, leaving room for the art, registry and posters.
-hd=2450
-uhd=6250
+hd=1750
+uhd=4800
 case "$1" in
   v1.0.0) edition=DIFU; frames=2016 ;;
   v2.0.0) edition=DIFU_Incarnate; frames=2592 ;;
   v3.0.0) edition=DIFU_Extended; frames=4176 ;;
   v4.0.0) edition=DIFU_Bronze; frames=4176 ;;
-  v5.0.0) edition=DIFU_World; frames=4176; hd=3100; uhd=8300 ;;
+  v5.0.0) edition=DIFU_World; frames=4176 ;;
+  v6.0.0) edition=DIFU_Nocturne; frames=4176; hd=2750; uhd=8100 ;;
   *) echo "Unknown release $1" >&2; exit 1 ;;
 esac
 mkdir -p streamed
@@ -34,4 +35,4 @@ render() {
   du -h "$out"
 }
 render HD "$hd" faster 1920,1080
-render 4K "$uhd" veryfast 3840,2160
+render 4K "$uhd" faster 3840,2160

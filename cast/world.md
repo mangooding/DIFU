@@ -1,6 +1,6 @@
 # 全境版　DIFU / WORLD
 
-[在线放映](https://mangooding.github.io/DIFU/) · [成片与场景包](https://github.com/mangooding/DIFU/releases/tag/v5.0.0) · [播放器与源码](../README.md)
+[在线放映](https://mangooding.github.io/DIFU/?edition=world) · [成片与场景包](https://github.com/mangooding/DIFU/releases/tag/v5.0.0) · [播放器与源码](../README.md)
 
 雨滴穿过一圈铜钉。向下看，它们是井沿。回过头，上一层的井沿已经悬在这座城的上空。
 

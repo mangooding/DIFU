@@ -9,7 +9,7 @@ cp index.html _site/
 cp registry/{index.html,registry.css,marks.js,roll.js,courts.js,layer-guests.js,register.js,view.js} _site/registry/
 cp -R registry/{cards,thumbs} _site/registry/
 cp registry/plates/*.webp _site/registry/plates/
-cp art/{incarnate,extended,bronze,world}.jpg _site/art/
+cp art/{incarnate,extended,bronze,world,nocturne}.jpg _site/art/
 unzip -q output/DIFU_UHD.zip 'UHD/*.png' -d output/
 
 # Preserve master downloads and the offline player. Use same-origin, seekable
@@ -20,6 +20,7 @@ sed -i 's/(r.n<=18?"\.png":"\.webp")/".webp"/g' _site/registry/register.js
 sed -i 's/\.png/\.webp/g' _site/registry/view.js
 sed -i \
   -e 's/\.png/\.webp/g' \
+  -e "s|const nocturneBase=\"output/\"|const nocturneBase=\"$project/releases/download/v6.0.0/\"|" \
   -e "s|const worldBase=\"output/\"|const worldBase=\"$project/releases/download/v5.0.0/\"|" \
   -e "s|const bronzeBase=\"output/\"|const bronzeBase=\"$project/releases/download/v4.0.0/\"|" \
   -e "s|const extendedBase=\"output/\"|const extendedBase=\"$project/releases/download/v3.0.0/\"|" \
@@ -34,13 +35,14 @@ sed -i \
 grep -Fq '"plates/"+r.id+".webp"' _site/registry/register.js
 grep -Fq '"art/"+id+".webp"' _site/index.html
 grep -Fq '"UHD/"+id+".webp"' _site/index.html
+grep -Fq "const nocturneBase=\"$project/releases/download/v6.0.0/\"" _site/index.html
 grep -Fq "$project/releases/download/v5.0.0/" _site/index.html
 grep -Fq "$project/releases/download/v4.0.0/" _site/index.html
 grep -Fq "$project/releases/download/v3.0.0/" _site/index.html
 grep -Fq "$project/releases/download/v2.0.0/" _site/index.html
 grep -Fq "const originalBase=\"$project/releases/download/v1.0.0/\"" _site/index.html
 
-for edition in DIFU DIFU_Incarnate DIFU_Extended DIFU_Bronze DIFU_World; do
+for edition in DIFU DIFU_Incarnate DIFU_Extended DIFU_Bronze DIFU_World DIFU_Nocturne; do
   for quality in HD 4K; do
     cp "streamed/${edition}_${quality}.mp4" _site/output/
   done

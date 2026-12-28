@@ -1,6 +1,6 @@
 """Export the 18 three-dimensional DIFU courts to self-contained glTF 2.0.
 
-python -B src/glb5.py --out work/world/models [--layers 1 8 14] [--reuse]
+python -B src/glb5.py [--nocturne] --out work/world/models [--layers 1 8 14] [--reuse]
 Meshes and transforms come from the film. The animated camera uses a fixed
 median FOV in core glTF; cameras[0].extras.yfov stores exact per-frame radians.
 Film-only effects (procedural sky, grading, shadows, atmospheric fog, sparks,
@@ -18,11 +18,16 @@ from glb4 import (GLB, Model, np, Rotation, IDENTITY, TIMES, LAST, SLUGS, FPS,
 from cinema5 import animate, actors5, implements4, court5, realm5, descent5
 
 
-def geometry(n):
+def geometry(n,nocturne=False):
     m = Model()
     sets = {}
-    for group,module in (('Actor',actors5), ('Mechanism',implements4),
-                         ('Court',court5), ('Horizon',realm5)):
+    if nocturne:
+        from cinema6 import portrait6,court6,procession6
+        modules=(('Actor',portrait6),('Mechanism',implements4),('Court',court6),
+                 ('Horizon',realm5),('Procession',procession6))
+    else:
+        modules=(('Actor',actors5), ('Mechanism',implements4),('Court',court5),('Horizon',realm5))
+    for group,module in modules:
         first = len(m.v)
         module.build(m,n)
         bones = list(m.bones)
@@ -41,7 +46,9 @@ def geometry(n):
                     g = 'Tools'
             elif g == 'Court':
                 if bone.startswith('ribbon'):
-                    g = 'Tools'
+                    if nocturne:
+                        g,bone='Actor','Skin'
+                    else:g='Tools'
                 elif part[0,9] in (-2,-5):
                     assert bone == 'world'
                     g = 'Water' if part[0,9] == -2 else 'Silk'
@@ -61,13 +68,17 @@ def geometry(n):
     return vertices,bones,sets,count
 
 
-def sample(n):
+def sample(n,nocturne=False):
+    if nocturne:
+        from cinema6 import animate as pose,route6 as lens_track
+    else:
+        pose,lens_track=animate,descent5
     motion = {}
     fovs = []
     for j in range(LAST):
         t = j/FPS
-        b = animate(n,t)
-        eye,view,lens,_ = descent5.camera(n,t,b)
+        b = pose(n,t)
+        eye,view,lens,_ = lens_track.camera(n,t,b)
         h = np.linalg.norm(lens[:,1])
         fovs.append(float(2*np.arctan(h)))
         # The off-screen film framebuffer stores rows top-down. glTF's +Y
@@ -154,12 +165,15 @@ class World(GLB):
         mesh['weights'] = [float(w[0]) for w in weights]
         self.channel(node,'weights',np.stack(weights,axis=1).ravel())
 
-    def pack_world(self,v,bones,sets,fovs):
+    def pack_world(self,v,bones,sets,fovs,nocturne=False):
         asset = self.doc['asset']
         asset['generator'] = 'DIFU · World / glb5'
         asset['extras']['notes'] = ('Editable 3D meshes, sampled animation, median vertical FOV. '
             'See camera extras for exact yfov. Atmosphere, lighting, procedural surface details, '
             'sparks, typography and color grading are applied in cinema5.py.')
+        if nocturne:
+            asset['generator']='DIFU · Nocturne / glb5'
+            asset['extras']['notes']=asset['extras']['notes'].replace('cinema5','cinema6')
         self.groups = {group:self.node(group) for group in dict.fromkeys(g for g,_ in sets)}
         for (group,bone),tri in sets.items():
             self.mesh(v,tri,group,bone,bones)
@@ -254,11 +268,11 @@ def verify(path,motion,count):
     return len(nodes),len(curves),max(errors)
 
 
-def export(n,path):
+def export(n,path,nocturne=False):
     start = time.perf_counter()
-    vertices,bones,sets,count = geometry(n)
-    motion,fovs = sample(n)
-    packet = World(n,motion).pack_world(vertices,bones,sets,fovs)
+    vertices,bones,sets,count = geometry(n,nocturne)
+    motion,fovs = sample(n,nocturne)
+    packet = World(n,motion).pack_world(vertices,bones,sets,fovs,nocturne)
     del vertices,bones,sets
     pending = path.with_suffix('.pending')
     pending.write_bytes(packet)
@@ -270,19 +284,22 @@ def export(n,path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=Path('work/world/models'))
+    parser.add_argument('--out',type=Path)
+    parser.add_argument('--nocturne',action='store_true')
     parser.add_argument('--layers',type=int,nargs='+',choices=range(1,19))
     parser.add_argument('--reuse',action='store_true',help='Resume a verified export from identical sources')
     options = parser.parse_args()
+    if not options.out:
+        options.out=Path('work/nocturne/models' if options.nocturne else 'work/world/models')
     options.out.mkdir(parents=True,exist_ok=True)
     names = []
     for n in options.layers or range(1,19):
         path = options.out/f'{n:02}_{SLUGS[n-1]}.glb'
         if not (options.reuse and path.is_file()):
-            export(n,path)
+            export(n,path,options.nocturne)
         names.append(path)
     if not options.layers:
-        bundle = options.out.parent/'DIFU_World_Scenes.zip'
+        bundle = options.out.parent/('DIFU_Nocturne_Scenes.zip' if options.nocturne else 'DIFU_World_Scenes.zip')
         temp = bundle.with_suffix('.pending')
         with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             for path in names:
