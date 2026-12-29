@@ -90,6 +90,9 @@ class Studio(Ritual):
     rig_type=Drawing
     def __init__(self,width):
         super().__init__(width)
+        self.setup_ink()
+
+    def setup_ink(self):
         c=self.ctx
         self.wet=c.texture(self.size,4)
         self.wet.repeat_x=self.wet.repeat_y=False
@@ -100,6 +103,15 @@ class Studio(Ritual):
             self.wash[name].value=unit
         self.tail=[]
         self.current=None
+
+    def open_layer(self,k):
+        super().load(k)
+
+    def prime(self,k,j):
+        self.prev=(j,self.rig.sample(j/143,j/FPS)[0][:,2:4].copy())
+
+    def previous_image(self,j):
+        return self.tail[j][1]
 
     def load(self,k):
         # Store only the overlap in GPU memory. It is recomputed on an
@@ -113,13 +125,12 @@ class Studio(Ritual):
             tx=c.texture(self.size,4)
             self.tail.append((c.framebuffer([tx]),tx))
         if count:
-            if self.current!=k-1:super().load(k-1)
-            last=cue(k-1,143)
-            self.prev=(last,self.rig.sample(last/143,last/FPS)[0][:,2:4].copy())
+            if self.current!=k-1:self.open_layer(k-1)
+            self.prime(k-1,cue(k-1,143))
             for i,(out,_) in enumerate(self.tail):
                 out.use()
                 self.paint_cast(k-1,864+(k-12)*144,144,cue(k-1,144+i))
-        super().load(k)
+        self.open_layer(k)
         self.current=k
 
     def direct(self,n,t,u,anchor,face,x,y,z,r):
@@ -140,7 +151,7 @@ class Studio(Ritual):
         self.screen.use()
         self.wet.use(5)
         cross=j<len(self.tail)
-        (self.tail[j][1] if cross else self.wet).use(6)
+        (self.previous_image(j) if cross else self.wet).use(6)
         self.wash['stage'].value=(k-10,j/FPS,(j+1)/(len(self.tail)+1) if cross else 1.,self.rig.side)
         self.wash['pin'].value=self.pin
         self.printing.render(gl.TRIANGLES,vertices=3)

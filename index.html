@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="地府·十八层。绘卷版让十八位鬼神回到原画，墨色随女声吟唱《渡声》一层层洇开。可在同一镜头切换历次发行的七个版本。">
+<meta name="description" content="地府·十八层。真形版让十八位三维鬼神走入二维绘卷，墨色随女声吟唱《渡声》一层层洇开。可在同一镜头切换历次发行的八个版本。">
 <title>地府·十八层　DIFU / THE EIGHTEEN DEPTHS</title>
 <style>
 *{box-sizing:border-box}
@@ -95,15 +95,15 @@ figcaption{padding:16px 0 0}
 .grid button:is([aria-current],:hover){color:var(--gold);background:#d1b38212}
 .grid h3{grid-column:1/-1;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:10px 0 6px;font-weight:400;margin:5px 0 0;border-top:1px solid var(--line)}
 .grid h3:first-child{border:0;margin:0;padding-top:2px}
-@media(min-width:1541px){
+@media(min-width:1671px){
  header.rail{gap:12px}
  .brand{display:grid;grid-template-columns:40px auto;gap:0 14px}
  .brand .seal{grid-row:span 2}
  .brand .latin{margin:0;font-size:10px;letter-spacing:.1em}
- .editions button{gap:6px;padding-inline:clamp(4px,calc(5vw - 73px),14px);font-size:14px;letter-spacing:.03em}
+ .editions button{gap:6px;padding-inline:clamp(5px,calc(5vw - 78px),11px);font-size:14px;letter-spacing:.03em}
 }
 @media(max-width:1100px){#chapters button{gap:9px}#chapters b{font-size:16px;letter-spacing:.12em}.book{grid-template-columns:minmax(0,1fr) 234px}.grid{padding:14px 9px}.caption{font-size:18px}}
-@media(max-width:1540px){
+@media(max-width:1670px){
  header.rail{flex-wrap:wrap;padding:13px 0;row-gap:12px}
  .brand .latin{display:none}
  .editions{order:3;width:100%}.editions button{flex:1;min-height:38px;padding:0 6px}
@@ -162,19 +162,21 @@ figcaption{padding:16px 0 0}
  #residentLink{font-size:15px}
 }
 @media(max-width:408px){.bar #current{display:none}}
-@media(max-width:870px){
+@media(max-width:1024px){
  .editions button{flex-direction:column;gap:3px;min-height:48px;letter-spacing:.04em}
  .editions time{line-height:1.2}
  video{max-height:max(285px,calc(100svh - 271px))}
 }
-@media(max-width:580px){
- .editions{flex-wrap:wrap;gap:3px}
- .editions button{flex:1 0 calc(25% - 3px);flex-direction:row;min-height:41px;gap:8px;font-size:14px;letter-spacing:.02em;padding:0 3px}
- .editions button:nth-child(n+5){flex-basis:calc(100% / 3 - 3px)}
+@media(max-width:740px){
+ .editions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .editions button{flex-direction:row;min-height:41px;gap:8px;font-size:14px;letter-spacing:.02em;padding:0 3px}
  video{max-height:max(285px,calc(100svh - 314px))}
 }
-@media(max-width:430px){
+@media(max-width:540px){
  .editions button{flex-direction:column;min-height:45px;gap:2px}
+}
+@media(max-width:360px){
+ .editions button{font-size:12px;letter-spacing:0}
 }
 </style>
 </head>
@@ -186,7 +188,8 @@ figcaption{padding:16px 0 0}
       <h1>地府·十八层</h1><span class="latin" lang="en">DIFU　/　THE EIGHTEEN DEPTHS</span>
     </div>
     <div class="editions" role="group" aria-label="选择影片版本">
-      <button data-edition="ink" aria-controls="film" aria-pressed="true">绘卷版 <time datetime="PT174S">02:54</time></button>
+      <button data-edition="embodied" aria-controls="film" aria-pressed="true">真形版 <time datetime="PT174S">02:54</time></button>
+      <button data-edition="ink" aria-controls="film" aria-pressed="false">绘卷版 <time datetime="PT174S">02:54</time></button>
       <button data-edition="nocturne" aria-controls="film" aria-pressed="false">幽明版 <time datetime="PT174S">02:54</time></button>
       <button data-edition="world" aria-controls="film" aria-pressed="false">全境版 <time datetime="PT174S">02:54</time></button>
       <button data-edition="bronze" aria-controls="film" aria-pressed="false">三维版 <time datetime="PT174S">02:54</time></button>
@@ -209,7 +212,7 @@ figcaption{padding:16px 0 0}
     </nav>
   </header>
   <div class="cinema">
-    <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 绘卷版"></video>
+    <video id="film" playsinline controls preload="metadata" aria-label="地府·十八层 真形版"></video>
     <button id="start" aria-label="播放影片"><svg viewBox="0 0 24 24"><path d="M4 1L23 12 4 23Z"/></svg></button>
   </div>
   <p id="notice" role="alert" hidden></p>
@@ -267,6 +270,7 @@ const clock=s=>pad(Math.floor(s/60))+":"+pad(Math.floor(s%60));
 const stamp=s=>clock(s)+(s%1?String(s%1).slice(1):"");
 const names="檐雨 鬼门 忘川 酆都 生死簿 朱笔 十王 照见 镜心 深井 拔舌 剪刀 铁树 孽镜 蒸笼 铜柱 刀山 冰山 油锅 牛坑 石压 舂臼 血池 枉死 磔刑 火山 石磨 刀锯 地藏 望乡 孟婆 六道 掌雨 片名".split(" ");
 // Only the master download roots change on Pages. Playback remains same-origin.
+const embodiedBase="output/";
 const inkBase="output/";
 const nocturneBase="output/";
 const worldBase="output/";
@@ -278,6 +282,11 @@ const firstTen=[0,4.5,9,12,16.5,21,24,27,30,33];
 const run=(start,count,step)=>Array.from({length:count},(_,i)=>start+i*step);
 const longStarts=[...firstTen,...run(36,18,6),144,150,154.5,159,165,169.5];
 const cuts={
+ embodied:{
+  label:"真形版",seconds:174,prefix:"DIFU_Embodied_",base:embodiedBase,poster:"art/embodied.jpg",
+  starts:longStarts,
+  note:"真形版保留绘卷版的二维原画和墨色转场，十八位鬼神以三维造型入画。从全身动作到眉眼神情，跟随他们的目光，听《渡声》的女声吟唱穿过十八层。"
+ },
  ink:{
   label:"绘卷版",seconds:174,prefix:"DIFU_Ink_",base:inkBase,poster:"art/ink.jpg",
   starts:longStarts,
@@ -315,7 +324,7 @@ const cuts={
  }
 };
 const requestedEdition=new URLSearchParams(location.search).get("edition");
-const premiere="ink";
+const premiere="embodied";
 let edition=Object.hasOwn(cuts,requestedEdition)?requestedEdition:premiere;
 let starts=cuts[edition].starts;
 const numerals="一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八".split(" ");
@@ -394,7 +403,7 @@ function playbackError(){
  if(location.protocol==="file:" && edition!==premiere && film.src.startsWith("file:") && film.error){
   const shouldPlay=retryPlayback;
   generation++;
-  const version={original:1,incarnate:2,extended:3,bronze:4,world:5,nocturne:6}[edition];
+  const version={original:1,incarnate:2,extended:3,bronze:4,world:5,nocturne:6,ink:7}[edition];
   for(const tag of ["HD","4K"])$("download"+tag).href="https://github.com/mangooding/DIFU/releases/download/v"+version+".0.0/"+cut.prefix+tag+".mp4";
   $("editionNote").textContent=cut.note+"　本机未找到此文件，当前使用在线放映版。";
   alertFilm("");

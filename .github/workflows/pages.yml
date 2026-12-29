@@ -23,11 +23,12 @@ concurrency:
 jobs:
   streams:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # Allow for slow Ubuntu mirrors before encoding the two streams.
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
-        tag: [v1.0.0, v2.0.0, v3.0.0, v4.0.0, v5.0.0, v6.0.0, v7.0.0]
+        tag: [v1.0.0, v2.0.0, v3.0.0, v4.0.0, v5.0.0, v6.0.0, v7.0.0, v8.0.0]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -61,7 +62,7 @@ jobs:
   build:
     needs: streams
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -83,7 +84,7 @@ jobs:
             sudo apt-get -qq update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Assemble the seven-edition cinema
+      - name: Assemble the eight-edition cinema
         run: bash web/build.sh
       - uses: actions/upload-pages-artifact@v4
         with:

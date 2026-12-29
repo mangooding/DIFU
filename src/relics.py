@@ -55,7 +55,7 @@ class Relics:
         self.vapor.build_mipmaps()
         self.vapor.filter = (gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR)
         p['field'].value = 7
-    def draw(self,n,t,u,anchor,face,side):
+    def draw(self,n,t,u,anchor,face,side,skip_primary=False):
         c,p = self.ctx,self.p
         c.disable(gl.DEPTH_TEST)
         c.enable(gl.BLEND)
@@ -66,6 +66,7 @@ class Relics:
             p['moment'].value = (float(t),float(u),1. if side>0 else -1.)
             p['n'].value = int(n)
             for index,amount,steps,light in PASSES[n]:
+                if skip_primary and index==0:continue
                 p['layer'].value = index
                 p['intervals'].value = float(steps-1)
                 c.blend_func = (gl.SRC_ALPHA,gl.ONE if light else gl.ONE_MINUS_SRC_ALPHA,
